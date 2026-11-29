@@ -4,6 +4,7 @@
     # App
     ./app/docker
     ./app/nautilus
+    ./app/podman
     ./app/steam
     ./app/virt-manager
     ./app/wine
