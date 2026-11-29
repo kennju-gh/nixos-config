@@ -176,6 +176,7 @@
     # App
     my.system.docker.enable = false; # disabled
     my.system.nautilus.enable = true;
+    my.system.podman.enable = false; # disabled
     my.system.steam.enable = true;
     my.system.virt-manager.enable = false; # disabled
     my.system.wine.enable = true;
