@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./hardware.nix
+    # ./hardware.nix # uncomment after running nixos-generate-config
     ../common/filesystems.nix
     ../../modules/disko/btrfs-layout.nix
     inputs.jovian.nixosModules.default
