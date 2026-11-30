@@ -58,7 +58,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`gaming/`**: Gaming tools (`mangohud`, `mesa-demos`, `obs-studio`, `pince`, `qbittorrent`).
 *   **`guitar/`**: Audio production (`carla`, `reaper`, `yabridge`).
 *   **`media/`**: Media players and tools (`coppwr`, `foliate`, `imv`, `kid3-qt`, `mpd`, `mpv`, `rmpc`, `spectral-mic`).
-*   **`messenger/`**: Communication apps (`telegram-desktop`, `webcord`).
+*   **`messenger/`**: Communication apps (`telegram-desktop`, `vesktop`, `webcord`).
 *   **`security/`**: User-level security (`gpg`, `keepassxc`).
 *   **`shell/`**: Shell environment (`direnv`, `fzf`, `kitty`, `starship`, `tmux`, `zoxide`, `zsh`).
 *   **`system/`**: XDG directories, mime-types, and XWayland (`xdg-dir`, `xdg-mime`, `xwayland-satellite`).
