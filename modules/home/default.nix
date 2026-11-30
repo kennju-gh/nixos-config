@@ -81,6 +81,7 @@
 
     # Messenger
     ./messenger/telegram-desktop
+    ./messenger/vesktop
     ./messenger/webcord
 
     # Security
