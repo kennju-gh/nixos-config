@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.colloid-icon-theme;
-        dark = "Colloid-Nord-Dark";
-        light = "Colloid-Nord";
+        package = pkgs.papirus-icon-theme;
+        dark = "Papirus-Dark";
+        light = "Papirus-Light";
       };
 
       cursor = {
