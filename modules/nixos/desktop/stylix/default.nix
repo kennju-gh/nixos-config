@@ -48,9 +48,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.papirus-icon-theme.override { color = "grey"; };
-        dark = "Papirus-Dark";
-        light = "Papirus-Light";
+        package = pkgs.tela-icon-theme;
+        dark = "Tela-grey-dark";
+        light = "Tela-grey";
       };
 
       cursor = {
