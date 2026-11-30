@@ -17,7 +17,7 @@ in
       enable = true;
       polarity = "dark";
 
-      base16Scheme = ./lumina-quartz-dark.yaml;
+      base16Scheme = ./sequoia-monochrome-dark.yaml;
 
       fonts = {
         monospace = {
