@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.adwaita-icon-theme;
-        dark = "Adwaita";
-        light = "Adwaita";
+        package = pkgs.tela-icon-theme;
+        dark = "Tela-nord-dark";
+        light = "Tela-nord";
       };
 
       cursor = {
