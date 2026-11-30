@@ -42,7 +42,7 @@ layout {
     focus-ring {
         width 2
         active-color "#d3d5de"
-        inactive-color "#43444d"
+        inactive-color "#626983"
     }
 
     border {

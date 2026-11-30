@@ -16,7 +16,7 @@ in
     stylix = {
       enable = true;
       polarity = "dark";
-      base16Scheme = ./my-sequoia-monochrome-dark.yaml;
+      base16Scheme = ./kennju-slate.yaml;
 
       fonts = {
         monospace = {
