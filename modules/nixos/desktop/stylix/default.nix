@@ -17,7 +17,7 @@ in
       enable = true;
       polarity = "dark";
 
-      base16Scheme = ./sequoia-monochrome-dark.yaml;
+      base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal-immortal.yaml";
 
       fonts = {
         monospace = {
@@ -48,7 +48,7 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.papirus-icon-theme;
+        package = pkgs.papirus-icon-theme.override { color = "grey"; };
         dark = "Papirus-Dark";
         light = "Papirus-Light";
       };
