@@ -5,6 +5,7 @@
 }:
 let
   cfg = config.my.home.mako;
+  colors = config.lib.stylix.colors.withHashtag;
 in
 {
   options.my.home.mako = {
@@ -25,6 +26,7 @@ in
         padding = 8;
         border-size = 2;
         border-radius = 2;
+        border-color = lib.mkForce colors.base05;
         icons = true;
         markup = true;
         layer = "top";

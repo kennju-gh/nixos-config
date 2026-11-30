@@ -5,6 +5,7 @@
 }:
 let
   cfg = config.my.home.fuzzel;
+  colors = config.lib.stylix.colors;
 in
 {
   options.my.home.fuzzel = {
@@ -28,6 +29,13 @@ in
         border = {
           radius = 2;
           width = 2;
+        };
+
+        colors = {
+          border = lib.mkForce "${colors.base05}ff";
+          match = lib.mkForce "${colors.base04}ff";
+          selection-text = lib.mkForce "${colors.base04}ff";
+          selection-match = lib.mkForce "${colors.base05}ff";
         };
       };
     };
