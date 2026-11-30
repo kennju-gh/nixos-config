@@ -37,3 +37,8 @@ window-rule {
     match app-id=r#"webcord"#
     open-maximized true
 }
+
+window-rule {
+    match app-id=r#"vesktop"#
+    open-maximized true
+}
