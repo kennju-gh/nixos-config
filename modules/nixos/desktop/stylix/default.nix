@@ -17,7 +17,7 @@ in
       enable = true;
       polarity = "dark";
 
-      base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal-immortal.yaml";
+      base16Scheme = ./lumina-quartz-dark.yaml;
 
       fonts = {
         monospace = {
@@ -62,6 +62,12 @@ in
       homeManagerIntegration.autoImport = true;
       homeManagerIntegration.followSystem = true;
     };
+
+    home-manager.sharedModules = [
+      {
+        stylix.targets.papers.enable = false;
+      }
+    ];
 
     fonts.fontconfig.localConf = ''
       <?xml version="1.0"?>
