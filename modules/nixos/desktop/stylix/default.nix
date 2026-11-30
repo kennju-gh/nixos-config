@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.papirus-icon-theme;
-        dark = "Papirus-Dark";
-        light = "Papirus-Light";
+        package = pkgs.adwaita-icon-theme;
+        dark = "Adwaita";
+        light = "Adwaita";
       };
 
       cursor = {
