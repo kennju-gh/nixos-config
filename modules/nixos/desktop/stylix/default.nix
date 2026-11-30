@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.tela-icon-theme;
-        dark = "Tela-nord-dark";
-        light = "Tela-nord";
+        package = pkgs.colloid-icon-theme;
+        dark = "Colloid-Nord-Dark";
+        light = "Colloid-Nord";
       };
 
       cursor = {
