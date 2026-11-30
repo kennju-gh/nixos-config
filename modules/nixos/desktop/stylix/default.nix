@@ -17,7 +17,7 @@ in
       enable = true;
       polarity = "dark";
       autoEnable = false;
-      base16Scheme = ./sequoia-monochrome-dark.yaml;
+      base16Scheme = ./my-sequoia-monochrome-dark.yaml;
 
       targets = {
         gtk.enable = true;
