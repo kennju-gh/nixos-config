@@ -42,7 +42,7 @@ layout {
     focus-ring {
         width 2
         active-color "#c795ae"
-        inactive-color "#6a727a"
+        inactive-color "#848d96"
     }
 
     insert-hint {
