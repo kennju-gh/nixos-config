@@ -6,7 +6,7 @@
 let
   cfg = config.my.home.hyprlock;
   colors = config.lib.stylix.colors;
-  wallpaper = ./assets/lock-wallpaper-ashes-dark.png;
+  wallpaper = ./assets/lock-wallpaper.png;
   avatar = ./assets/avatar-ashes-dark.png;
 in
 {
@@ -42,7 +42,7 @@ in
             size = 170;
             rounding = -1;
             border_size = 2;
-            border_color = "rgb(${colors.base03})";
+            border_color = "rgb(${colors.base00})";
             position = "0, 80";
             halign = "center";
             valign = "center";
