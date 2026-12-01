@@ -225,6 +225,7 @@ in
           margin-left: 6px;
           margin-right: 12px;
           font-size: 28px;
+          color: @base0E;
         }
 
         .modules-left #workspaces button,
@@ -246,12 +247,14 @@ in
         .modules-center #workspaces button.active,
         .modules-right #workspaces button.focused,
         .modules-right #workspaces button.active {
+          border-bottom: none;
           color: @base05;
         }
 
         .modules-left #workspaces button:hover,
         .modules-center #workspaces button:hover,
         .modules-right #workspaces button:hover {
+          border-bottom: none;
           color: @base04;
         }
 
