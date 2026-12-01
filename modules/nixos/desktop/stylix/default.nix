@@ -16,7 +16,7 @@ in
     stylix = {
       enable = true;
       polarity = "dark";
-      base16Scheme = ./kennju-slate.yaml;
+      base16Scheme = "${pkgs.base16-schemes}/share/themes/da-one-black.yaml";
 
       fonts = {
         monospace = {
