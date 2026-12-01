@@ -18,7 +18,7 @@ in
       enableCompletion = true;
       autosuggestion = {
         enable = true;
-        highlight = "fg=${colors.base04}";
+        highlight = "fg=${colors.base03}";
       };
       syntaxHighlighting.enable = true;
 
