@@ -42,7 +42,7 @@ in
             size = 170;
             rounding = -1;
             border_size = 2;
-            border_color = "rgb(${colors.base00})";
+            border_color = "rgb(${colors.base05})";
             position = "0, 80";
             halign = "center";
             valign = "center";
