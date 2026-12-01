@@ -252,7 +252,7 @@ in
         .modules-center #workspaces button:hover,
         .modules-right #workspaces button:hover {
           border-bottom: none;
-          color: @base0D;
+          color: @base02;
         }
 
         #mpris {
@@ -265,21 +265,23 @@ in
 
         #temperature.cpu,
         #temperature#cpu {
-          color: #8ba3c9;
+          color: @base09;
         }
 
         #temperature.gpu,
         #temperature#gpu {
-          color: #c98b8b;
+          color: @base08;
         }
 
         #custom-vpn {
           margin-left: 4px;
           margin-right: 5px;
+          color: @base0A;
         }
 
         #custom-inhibit {
           margin-right: 5px;
+          color: @base0B;
         }
       '';
     };
