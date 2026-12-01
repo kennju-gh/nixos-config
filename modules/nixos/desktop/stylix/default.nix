@@ -41,7 +41,7 @@ in
       };
 
       opacity = {
-        terminal = 0.90;
+        terminal = 0.95;
         popups = 0.90;
       };
 
