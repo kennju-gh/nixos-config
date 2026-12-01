@@ -32,7 +32,7 @@ in
         };
 
         colors = {
-          border = lib.mkForce "${colors.base05}ff";
+          border = lib.mkForce "${colors.base0E}ff";
           match = lib.mkForce "${colors.base04}ff";
           selection-text = lib.mkForce "${colors.base04}ff";
           selection-match = lib.mkForce "${colors.base05}ff";

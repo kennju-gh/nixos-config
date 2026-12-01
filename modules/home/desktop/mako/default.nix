@@ -26,7 +26,7 @@ in
         padding = 8;
         border-size = 2;
         border-radius = 2;
-        border-color = lib.mkForce colors.base05;
+        border-color = lib.mkForce colors.base0E;
         icons = true;
         markup = true;
         layer = "top";
