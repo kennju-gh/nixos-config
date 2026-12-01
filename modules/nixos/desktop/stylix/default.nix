@@ -16,7 +16,7 @@ in
     stylix = {
       enable = true;
       polarity = "dark";
-      base16Scheme = "${pkgs.base16-schemes}/share/themes/google-dark.yaml";
+      base16Scheme = ./configs/ashes.yaml;
 
       fonts = {
         monospace = {

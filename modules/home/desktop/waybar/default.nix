@@ -230,11 +230,12 @@ in
         .modules-left #workspaces button,
         .modules-center #workspaces button,
         .modules-right #workspaces button {
-          border-bottom: none;
           padding: 0 2px;
           color: @base03;
           border: none;
           border-radius: 0;
+          box-shadow: none;
+          text-shadow: none;
           background: transparent;
         }
 
@@ -244,15 +245,13 @@ in
         .modules-center #workspaces button.active,
         .modules-right #workspaces button.focused,
         .modules-right #workspaces button.active {
-          border-bottom: none;
           color: @base05;
         }
 
         .modules-left #workspaces button:hover,
         .modules-center #workspaces button:hover,
         .modules-right #workspaces button:hover {
-          border-bottom: none;
-          color: @base02;
+          color: @base04;
         }
 
         #mpris {

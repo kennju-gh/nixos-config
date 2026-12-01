@@ -41,8 +41,8 @@ layout {
 
     focus-ring {
         width 2
-        active-color "#c5c8c6"
-        inactive-color "#373b41"
+        active-color "#c7ccd1"
+        inactive-color "#565e65"
     }
 
     border {
@@ -53,7 +53,7 @@ layout {
         softness 30
         spread 5
         offset x=0 y=5
-        color "#0007"
+        color "#1c2023"
     }
 
     struts { }
