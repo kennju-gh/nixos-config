@@ -255,7 +255,7 @@ in
         .modules-center #workspaces button:hover,
         .modules-right #workspaces button:hover {
           border-bottom: none;
-          color: @base04;
+          color: @base0E;
         }
 
         #mpris {
