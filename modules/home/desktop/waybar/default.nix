@@ -248,19 +248,19 @@ in
         .modules-right #workspaces button.focused,
         .modules-right #workspaces button.active {
           border-bottom: none;
-          color: @base05;
+          color: @base0E;
         }
 
         .modules-left #workspaces button:hover,
         .modules-center #workspaces button:hover,
         .modules-right #workspaces button:hover {
           border-bottom: none;
-          color: @base0E;
+          color: @base09;
         }
 
         #mpris {
           margin-left: 2px;
-          color: @base0B;
+          color: @base0A;
         }
 
         #mpris.paused {
@@ -273,12 +273,12 @@ in
 
         #temperature.cpu,
         #temperature#cpu {
-          color: @base09;
+          color: @base0B;
         }
 
         #temperature.gpu,
         #temperature#gpu {
-          color: @base08;
+          color: @base0D;
         }
 
         #custom-vpn {
