@@ -11,11 +11,12 @@ window {
 button {
     border-radius: 0;
     margin: 10px;
+    opacity: 0.7;
     transition: all 0.4s ease-in-out;
 }
 
 button:hover {
-    opacity: 0.6;
+    opacity: 1.0;
 }
 
 button:focus {
@@ -23,7 +24,7 @@ button:focus {
 }
 
 #shutdown {
-    background-image: url("assets/shutdown.png");
+    background-image: url("assets/shutdown-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -31,7 +32,7 @@ button:focus {
 }
 
 #decor_left {
-    background-image: url("assets/decor_left.png");
+    background-image: url("assets/decor_left-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -39,7 +40,7 @@ button:focus {
 }
 
 #reboot {
-    background-image: url("assets/reboot.png");
+    background-image: url("assets/reboot-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -47,7 +48,7 @@ button:focus {
 }
 
 #lock {
-    background-image: url("assets/lock.png");
+    background-image: url("assets/lock-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -55,7 +56,7 @@ button:focus {
 }
 
 #suspend {
-    background-image: url("assets/suspend.png");
+    background-image: url("assets/suspend-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -63,7 +64,7 @@ button:focus {
 }
 
 #decor_right {
-    background-image: url("assets/decor_right.png");
+    background-image: url("assets/decor_right-ashes-dark.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

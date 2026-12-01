@@ -23,7 +23,7 @@ in
         After = [ "graphical-session.target" ];
       };
       Service = {
-        ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i ${./wallpaper/wallpaper.jpg}";
+        ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i ${./wallpaper/wallpaper-ashes-dark.png}";
         Restart = "on-failure";
         RestartSec = 3;
       };

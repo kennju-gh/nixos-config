@@ -6,8 +6,8 @@
 let
   cfg = config.my.home.hyprlock;
   colors = config.lib.stylix.colors;
-  wallpaper = ./assets/wallpaper.png;
-  avatar = ./assets/avatar.png;
+  wallpaper = ./assets/lock-wallpaper-ashes-dark.png;
+  avatar = ./assets/avatar-ashes-dark.png;
 in
 {
   options.my.home.hyprlock = {
@@ -57,10 +57,10 @@ in
             dots_center = true;
             fade_on_empty = false;
             font_color = "rgb(${colors.base05})";
-            inner_color = "rgb(${colors.base01})";
-            outer_color = "rgb(${colors.base03})";
-            check_color = "rgb(${colors.base03})";
-            fail_color = "rgb(${colors.base03})";
+            inner_color = "rgb(${colors.base00})";
+            outer_color = "rgb(${colors.base05})";
+            check_color = "rgb(${colors.base0B})";
+            fail_color = "rgb(${colors.base0F})";
             outline_thickness = 2;
             placeholder_text = "Enter password...";
             shadow_passes = 2;

@@ -260,6 +260,11 @@ in
 
         #mpris {
           margin-left: 2px;
+          color: @base0B;
+        }
+
+        #mpris.paused {
+          color: @base05;
         }
 
         #tray {
@@ -279,12 +284,12 @@ in
         #custom-vpn {
           margin-left: 4px;
           margin-right: 5px;
-          color: @base0A;
+          color: @base0E;
         }
 
         #custom-inhibit {
           margin-right: 5px;
-          color: @base0B;
+          color: @base0E;
         }
       '';
     };
