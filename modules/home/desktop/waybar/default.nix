@@ -232,6 +232,7 @@ in
         .modules-right #workspaces button {
           padding: 0 2px;
           color: @base03;
+          border-bottom: none;
           border: none;
           border-radius: 0;
           box-shadow: none;
