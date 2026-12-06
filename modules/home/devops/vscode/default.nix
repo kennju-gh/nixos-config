@@ -23,6 +23,7 @@ in
           hashicorp.terraform
           jnoortheen.nix-ide
           ms-azuretools.vscode-containers
+          exiasr.hadolint
           ms-kubernetes-tools.vscode-kubernetes-tools
           ms-python.python
           ms-python.debugpy

@@ -17,7 +17,7 @@ in
       pkgs.yamllint
       pkgs.shellcheck
       pkgs.shfmt
-      # pkgs.hadolint
+      pkgs.hadolint
       pkgs.actionlint
       pkgs.nix-output-monitor
       pkgs.nixfmt
