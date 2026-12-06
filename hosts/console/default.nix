@@ -136,7 +136,6 @@
 
       # Messenger
       my.home.telegram-desktop.enable = false; # disabled
-      my.home.vesktop.enable = false; # disabled
       my.home.webcord.enable = false; # disabled
 
       # Security
