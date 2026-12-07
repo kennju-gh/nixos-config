@@ -18,26 +18,36 @@ in
       package = pkgs.vscode;
 
       profiles.default = {
-        extensions = with pkgs.vscode-extensions; [
-          eamodio.gitlens
-          hashicorp.terraform
-          jnoortheen.nix-ide
-          ms-azuretools.vscode-containers
-          exiasr.hadolint
-          ms-kubernetes-tools.vscode-kubernetes-tools
-          ms-python.python
-          ms-python.debugpy
-          ms-python.vscode-pylance
-          ms-python.vscode-python-envs
-          ms-vscode.makefile-tools
-          redhat.ansible
-          redhat.vscode-yaml
-          timonwong.shellcheck
-          skellock.just
-          ms-vscode-remote.remote-ssh
-          cweijan.dbclient-jdbc
-          cweijan.vscode-database-client2
-        ];
+        extensions =
+          (with pkgs.vscode-extensions; [
+            eamodio.gitlens
+            hashicorp.terraform
+            jnoortheen.nix-ide
+            ms-azuretools.vscode-containers
+            ms-kubernetes-tools.vscode-kubernetes-tools
+            ms-python.python
+            ms-python.debugpy
+            ms-python.vscode-pylance
+            ms-python.vscode-python-envs
+            ms-vscode.makefile-tools
+            redhat.ansible
+            redhat.vscode-yaml
+            timonwong.shellcheck
+            skellock.just
+            ms-vscode-remote.remote-ssh
+            cweijan.dbclient-jdbc
+            cweijan.vscode-database-client2
+          ])
+          ++ [
+            (pkgs.vscode-utils.buildVscodeMarketplaceExtension {
+              mktplcRef = {
+                name = "hadolint";
+                publisher = "exiasr";
+                version = "1.2.0";
+                hash = "sha256-gHCt8bEi1YECL0k4n2Maj4vgG9VdapiyS24ttBq27Uw=";
+              };
+            })
+          ];
 
         userSettings = {
           "git.enableSmartCommit" = true;
