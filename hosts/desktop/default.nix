@@ -114,7 +114,7 @@
       my.home.spectral-mic.enable = true;
 
       # Messenger
-      my.home.telegram-desktop.enable = true;
+      my.home.telegram-desktop.enable = false; # temporarily disabled
       my.home.webcord.enable = true;
 
       # Security
@@ -260,7 +260,7 @@
       port = 62419;
       passwordAuthentication = false;
     };
-    my.system.tailscale.enable = true;
+    my.system.tailscale.enable = false; # temporarily disabled
     my.system.zapret.enable = true;
 
     # Security
@@ -270,9 +270,9 @@
     # Service
     my.system.polkit-gnome.enable = true;
     my.system.restic.enable = true;
-    my.system.sunshine.enable = true;
-    my.system.sunshine-stream.enable = true;
-    my.system.tg-ws-proxy.enable = true;
+    my.system.sunshine.enable = false; # temporarily disabled
+    my.system.sunshine-stream.enable = false; # temporarily disabled
+    my.system.tg-ws-proxy.enable = false; # temporarily disabled
 
     # User
     my.system.user = {
