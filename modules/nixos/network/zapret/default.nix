@@ -22,6 +22,22 @@ in
       enable = true;
       package = pkgs.zapret;
 
+      udpSupport = true;
+      udpPorts = [
+        "443"
+        "19294:19344"
+        "50000:65535"
+      ];
+      tcpPorts = [
+        "80"
+        "443"
+        "2053"
+        "2083"
+        "2087"
+        "2096"
+        "8443"
+      ];
+
       params = [
         # YouTube (QUIC / UDP 443)
         "--filter-udp=443"
