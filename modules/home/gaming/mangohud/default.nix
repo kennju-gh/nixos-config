@@ -16,6 +16,8 @@ in
       enable = true;
 
       settings = {
+        no_display = true;
+
         font_size = lib.mkForce 24;
         font_size_text = lib.mkForce 24;
         font_scale = lib.mkForce 1.0;
