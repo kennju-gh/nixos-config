@@ -185,7 +185,7 @@
     };
     my.system.nix = {
       enable = true;
-      # stateVersion = "26.05"; # set to current NixOS release at initial install
+      # stateVersion = "26.11"; # set to current NixOS release at initial install
     };
     my.system.oomd.enable = true;
     my.system.package.enable = true;
@@ -269,7 +269,7 @@
         "realtime"
         "video"
       ];
-      # stateVersion = "26.05"; # set to current release at initial install
+      # stateVersion = "26.11"; # set to current release at initial install
     };
   };
 }
