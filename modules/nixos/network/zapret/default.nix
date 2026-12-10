@@ -35,17 +35,17 @@ in
         "--hostlist=/etc/zapret/lists/list-general.txt"
         "--dpi-desync=fake"
         "--dpi-desync-repeats=6"
-        "--dpi-desync-fake-quic=/etc/zapret/bin/quic_initial_www_google_com.bin"
+        "--dpi-desync-fake-quic=/etc/zapret/bin/quic_initial_www_google_com_2.bin"
         "--new"
 
         # Google / YouTube (TCP 443)
         "--filter-tcp=443"
         "--hostlist=/etc/zapret/lists/list-google.txt"
-        "--dpi-desync=fake,multidisorder"
-        "--dpi-desync-split-pos=1,midsld"
-        "--dpi-desync-repeats=6"
-        "--dpi-desync-fooling=ts,badseq"
-        "--dpi-desync-fake-tls=/etc/zapret/bin/tls_clienthello_max_ru.bin"
+        "--ip-id=zero"
+        "--dpi-desync=hostfakesplit"
+        "--dpi-desync-repeats=4"
+        "--dpi-desync-fooling=ts"
+        "--dpi-desync-hostfakesplit-mod=host=www.google.com"
         "--new"
 
         # Discord Voice (UDP)
@@ -57,7 +57,7 @@ in
         "--dpi-desync-fake-unknown-udp=/etc/zapret/bin/ACTIVE_DISCORD_UDP.bin"
         "--new"
 
-        # Discord Media & Signaling (TCP)
+        # Discord Media (TCP)
         "--filter-tcp=443,2053,2083,2087,2096,8443"
         "--hostlist-domains=discord.com,discord.gg,discord.media,discordapp.com,discordapp.net"
         "--dpi-desync=fake,multidisorder"
