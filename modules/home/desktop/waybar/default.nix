@@ -79,7 +79,8 @@ in
           "custom/power" = {
             format = "";
             tooltip = false;
-            "on-click" = "wlogout";
+            "on-click" = "fuzzel";
+            "on-click-right" = "wlogout";
           };
 
           "niri/workspaces" = {
