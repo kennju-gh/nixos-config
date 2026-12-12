@@ -84,6 +84,7 @@
       };
       my.home.wl-clip-persist.enable = true;
       my.home.wlogout.enable = true;
+      my.home.wlsunset.enable = false; # disabled
 
       # Device
       my.home.ios.enable = false; # disabled

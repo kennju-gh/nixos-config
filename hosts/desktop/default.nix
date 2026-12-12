@@ -63,6 +63,12 @@
       };
       my.home.wl-clip-persist.enable = true;
       my.home.wlogout.enable = true;
+      my.home.wlsunset = {
+        enable = true;
+        sunset = "20:00";
+        sunrise = "07:00";
+        nightTemp = 3800;
+      };
 
       # Device
       my.home.ios.enable = true;
