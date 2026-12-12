@@ -37,3 +37,8 @@ window-rule {
     match app-id=r#"webcord"#
     open-maximized true
 }
+
+binds {
+    Mod+Alt+N { spawn "pkill" "-USR1" "^wlsunset$"; }
+    XF86Calculator { spawn "qalculate-gtk"; }
+}
