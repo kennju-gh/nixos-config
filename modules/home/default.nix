@@ -77,6 +77,7 @@
     ./media/mpd
     ./media/mpv
     ./media/rmpc
+    ./media/satty
     ./media/spectral-mic
 
     # Messenger

@@ -132,6 +132,7 @@
       my.home.mpd.enable = true;
       my.home.mpv.enable = true;
       my.home.rmpc.enable = true;
+      my.home.satty.enable = true;
       my.home.spectral-mic.enable = false; # disabled
 
       # Messenger
