@@ -67,7 +67,8 @@
         enable = true;
         sunset = "20:00";
         sunrise = "07:00";
-        nightTemp = 3800;
+        nightTemp = 4200;
+        duration = 300;
       };
 
       # Device

@@ -33,6 +33,12 @@ in
       default = 3800;
       description = "Nighttime color temperature in Kelvin";
     };
+
+    duration = lib.mkOption {
+      type = lib.types.int;
+      default = 900;
+      description = "Transition duration in seconds";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -46,6 +52,11 @@ in
         day = cfg.dayTemp;
         night = cfg.nightTemp;
       };
+
+      extraOptions = [
+        "-d"
+        (toString cfg.duration)
+      ];
     };
   };
 }

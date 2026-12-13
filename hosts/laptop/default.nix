@@ -65,9 +65,10 @@
       my.home.wlogout.enable = true;
       my.home.wlsunset = {
         enable = true;
-        sunset = "20:00";
+        sunset = "19:00";
         sunrise = "07:00";
         nightTemp = 3800;
+        duration = 300;
       };
 
       # Device
