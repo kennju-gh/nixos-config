@@ -47,16 +47,12 @@ in
 
       sunrise = cfg.sunrise;
       sunset = cfg.sunset;
+      duration = cfg.duration;
 
       temperature = {
         day = cfg.dayTemp;
         night = cfg.nightTemp;
       };
-
-      extraOptions = [
-        "-d"
-        (toString cfg.duration)
-      ];
     };
   };
 }
