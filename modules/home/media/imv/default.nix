@@ -19,7 +19,7 @@ let
       i=$((i + 1))
     done
 
-    exec ${lib.getExe pkgs.satty} -f "$file" --output-filename "$dir/''${name}_edit$i.png"
+    ${lib.getExe pkgs.satty} -f "$file" --output-filename "$dir/''${name}_edit$i.png" >/dev/null 2>&1 &
   '';
 in
 {
