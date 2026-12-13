@@ -51,13 +51,13 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`backup/`**: `rsync` configuration.
 *   **`browser/`**: `firefox` setup.
 *   **`cli/`**: Command-line tools (`btop`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
-*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `waybar`, `wl-clip-persist`, `wlogout`).
+*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
 *   **`device/`**: Device-specific tools (`ios`).
 *   **`devops/`**: DevOps tooling (`ansible`, `gh`, `git`, `glab`, `go`, `json-yaml`, `just`, `kubernetes`, `lazydocker`, `lazygit`, `lint`, `mosh`, `python`, `terraform`, `trivy`, `vscode`).
 *   **`document/`**: Document viewers and editors (`libreoffice-qt`, `obsidian`, `qalculate-gtk`, `zathura`).
 *   **`gaming/`**: Gaming tools (`mangohud`, `mesa-demos`, `obs-studio`, `pince`, `qbittorrent`).
 *   **`guitar/`**: Audio production (`carla`, `reaper`, `yabridge`).
-*   **`media/`**: Media players and tools (`coppwr`, `foliate`, `imv`, `kid3-qt`, `mpd`, `mpv`, `rmpc`, `spectral-mic`).
+*   **`media/`**: Media players and tools (`coppwr`, `foliate`, `imv`, `kid3-qt`, `mpd`, `mpv`, `rmpc`, `satty`, `spectral-mic`).
 *   **`messenger/`**: Communication apps (`telegram-desktop`, `webcord`).
 *   **`security/`**: User-level security (`gpg`, `keepassxc`).
 *   **`shell/`**: Shell environment (`direnv`, `fzf`, `kitty`, `starship`, `tmux`, `zoxide`, `zsh`).
