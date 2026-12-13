@@ -29,6 +29,7 @@
     ./desktop/waybar
     ./desktop/wl-clip-persist
     ./desktop/wlogout
+    ./desktop/wlsunset
 
     # Device
     ./device/ios
