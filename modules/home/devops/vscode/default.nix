@@ -21,8 +21,10 @@ in
         extensions =
           (with pkgs.vscode-extensions; [
             eamodio.gitlens
+            golang.go
             hashicorp.terraform
             jnoortheen.nix-ide
+            mkhl.direnv
             ms-azuretools.vscode-containers
             ms-kubernetes-tools.vscode-kubernetes-tools
             ms-python.python
@@ -32,6 +34,7 @@ in
             ms-vscode.makefile-tools
             redhat.ansible
             redhat.vscode-yaml
+            saoudrizwan.claude-dev
             timonwong.shellcheck
             skellock.just
             ms-vscode-remote.remote-ssh
@@ -77,6 +80,24 @@ in
           ];
           "terminal.integrated.env.linux" = {
             NIX_SSL_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt";
+          };
+          "go.toolsManagement.autoUpdate" = false;
+          "go.useGoProxyToCheckForToolUpdates" = false;
+          "go.useLanguageServer" = true;
+          "go.lintTool" = "golangci-lint";
+          "go.lintOnSave" = "package";
+          "go.formatTool" = "gofmt";
+          "[go]" = {
+            "editor.codeActionsOnSave" = {
+              "source.organizeImports" = "explicit";
+            };
+          };
+          "gopls" = {
+            "ui.semanticTokens" = true;
+            "analyses" = {
+              "unusedparams" = true;
+              "shadow" = true;
+            };
           };
         };
       };
