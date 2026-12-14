@@ -9,11 +9,11 @@ let
 
   hadolint-bin = pkgs.stdenv.mkDerivation {
     pname = "hadolint";
-    version = "2.15.1";
+    version = "2.16.1";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64";
-      sha256 = "c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507";
+      url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64";
+      hash = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244";
     };
 
     dontUnpack = true;
