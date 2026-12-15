@@ -38,8 +38,8 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   `secrets/`: Encrypted secrets (`secrets.yaml`) managed by `sops-nix`.
 
 ### NixOS Modules (`modules/nixos/`)
-*   **`app/`**: System-wide applications (`docker`, `nautilus`, `steam`, `virt-manager`, `wine`).
-*   **`core/`**: Base system configuration (`boot`, `chattr-nocow`, `kernel`, `locale`, `nix`, `oomd`, `package`, `swap`, `tmpfiles`, `zsh`).
+*   **`app/`**: System-wide applications (`docker`, `nautilus`, `podman`, `steam`, `virt-manager`, `wine`).
+*   **`core/`**: Base system configuration (`boot`, `kernel`, `locale`, `nix`, `oomd`, `package`, `swap`, `zsh`).
 *   **`desktop/`**: Desktop environment and compositor setup (`codec`, `environment`, `fonts`, `getty`, `niri`, `stylix`, `uwsm`).
 *   **`hardware/`**: Hardware-specific tweaks (`bluetooth`, `cpu`, `gpu`, `logind`, `pipewire`, `pipewire-jack`, `power`, `wireplumber-disable-hdmi-dp`).
 *   **`network/`**: Networking and connectivity (`fail2ban`, `network`, `openssh`, `tailscale`, `zapret`).
@@ -62,7 +62,6 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`security/`**: User-level security (`gpg`, `keepassxc`).
 *   **`shell/`**: Shell environment (`direnv`, `fzf`, `kitty`, `starship`, `tmux`, `zoxide`, `zsh`).
 *   **`system/`**: XDG directories, mime-types, and XWayland (`xdg-dir`, `xdg-mime`, `xwayland-satellite`).
-*   **`windows/`**: Wine prefix management (`wine-prefix`).
 
 ## Just
 
