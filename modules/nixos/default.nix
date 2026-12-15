@@ -11,14 +11,12 @@
 
     # Core
     ./core/boot
-    ./core/chattr-nocow
     ./core/kernel
     ./core/locale
     ./core/nix
     ./core/oomd
     ./core/package
     ./core/swap
-    ./core/tmpfiles
     ./core/zsh
 
     # Desktop

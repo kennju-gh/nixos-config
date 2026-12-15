@@ -7,7 +7,7 @@
 {
   imports = [
     # ./hardware.nix # uncomment after running nixos-generate-config
-    ../common/filesystems.nix
+    # ../common/filesystems.nix
     ../../modules/disko/btrfs-layout.nix
     inputs.jovian.nixosModules.default
   ];
@@ -168,9 +168,6 @@
         wine = true;
       };
       my.home.xwayland-satellite.enable = true;
-
-      # Windows
-      my.home.wine-prefix.enable = true;
     };
 
     # == System modules (NixOS)
@@ -190,7 +187,6 @@
       configurationLimit = 3;
       plymouth = false; # disabled
     };
-    my.system.chattr-nocow.enable = true;
     my.system.kernel = {
       enable = true;
       packages = pkgs.linuxPackages_latest;
@@ -214,7 +210,6 @@
     my.system.oomd.enable = true;
     my.system.package.enable = true;
     my.system.swap.enable = true;
-    my.system.tmpfiles.enable = true;
     my.system.zsh.enable = true;
 
     # Desktop

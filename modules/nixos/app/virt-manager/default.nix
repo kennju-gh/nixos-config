@@ -32,8 +32,29 @@ in
 
     networking.firewall.trustedInterfaces = [ "virbr0" ];
 
+    fileSystems."/var/lib/libvirt/images" = {
+      device = "/.vm";
+      fsType = "none";
+      options = [
+        "bind"
+        "noatime"
+        "x-systemd.requires-mounts-for=/.vm"
+        "x-systemd.requires-mounts-for=/var/lib/libvirt"
+      ];
+    };
+
+    systemd.tmpfiles.rules = [
+      "d /var/lib/libvirt 0755 root root - -"
+      "d /var/lib/libvirt/images 0755 root root - -"
+      "d /.vm 0755 root libvirtd - -"
+      "h /.vm - - - - +C"
+    ];
+
     systemd.services.libvirtd = {
-      unitConfig.RequiresMountsFor = [ "/.vm" ];
+      unitConfig.RequiresMountsFor = [
+        "/.vm"
+        "/var/lib/libvirt/images"
+      ];
       after = [ "systemd-tmpfiles-setup.service" ];
     };
   };

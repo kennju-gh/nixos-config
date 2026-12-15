@@ -16,5 +16,10 @@ in
       enable = true;
       storageDriver = "overlay2";
     };
+
+    systemd.tmpfiles.rules = [
+      "d /var/lib/docker 0711 root root - -"
+      "h /var/lib/docker - - - - +C"
+    ];
   };
 }

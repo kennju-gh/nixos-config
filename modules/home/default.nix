@@ -103,8 +103,5 @@
     ./system/xdg-dir
     ./system/xdg-mime
     ./system/xwayland-satellite
-
-    # Windows
-    ./windows/wine-prefix
   ];
 }
