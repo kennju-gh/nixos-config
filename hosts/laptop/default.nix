@@ -69,8 +69,8 @@
         sunrise = "07:00";
         sunset = "19:00";
         dayTemp = 6500;
-        nightTemp = 3800;
-        duration = 300;
+        nightTemp = 4000;
+        duration = 60;
       };
 
       # Device
@@ -160,7 +160,7 @@
     # -- Enable system-level features here:
 
     # App
-    my.system.docker.enable = false; # disabled
+    my.system.docker.enable = true;
     my.system.nautilus.enable = true;
     my.system.podman.enable = false; # disabled
     my.system.steam.enable = true;
@@ -250,18 +250,18 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # disabled
-    my.system.zapret.enable = false; # disabled
+    my.system.zapret.enable = true;
 
     # Security
     my.system.hyprlock.enable = true;
-    my.system.sops.enable = false; # disabled
+    my.system.sops.enable = true;
 
     # Service
     my.system.polkit-gnome.enable = true;
     my.system.restic.enable = false; # disabled
     my.system.sunshine.enable = false; # disabled
     my.system.sunshine-stream.enable = false; # disabled
-    my.system.tg-ws-proxy.enable = false; # disabled
+    my.system.tg-ws-proxy.enable = true;
 
     # User
     my.system.user = {
@@ -269,6 +269,7 @@
       extraGroups = [
         "wheel"
         "networkmanager"
+        "docker"
         "i2c"
         "audio"
         "realtime"

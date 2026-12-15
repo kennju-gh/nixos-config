@@ -70,7 +70,7 @@
         sunset = "20:00";
         dayTemp = 6500;
         nightTemp = 4200;
-        duration = 300;
+        duration = 60;
       };
 
       # Device
@@ -124,7 +124,7 @@
       my.home.spectral-mic.enable = true;
 
       # Messenger
-      my.home.telegram-desktop.enable = false; # temporarily disabled
+      my.home.telegram-desktop.enable = true;
       my.home.webcord.enable = true;
 
       # Security
@@ -277,7 +277,7 @@
     my.system.restic.enable = true;
     my.system.sunshine.enable = false; # temporarily disabled
     my.system.sunshine-stream.enable = false; # temporarily disabled
-    my.system.tg-ws-proxy.enable = false; # temporarily disabled
+    my.system.tg-ws-proxy.enable = true;
 
     # User
     my.system.user = {
