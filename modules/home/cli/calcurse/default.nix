@@ -50,8 +50,8 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/calcurse \
-        --run 'if [ ! -d ${lib.escapeShellArg parentDir} ]; then notify-send -u normal "Calendar" "Parent directory ${parentDir} does not exist yet."; exit 1; fi' \
-        --add-flags "-D ${lib.escapeShellArg cfg.dataDir} -c ${calcurseConf}"
+        --run 'if [ ! -d ${lib.escapeShellArg parentDir} ]; then notify-send -u normal "Calendar" "Parent directory ${parentDir} does not exist yet."; exit 1; fi; mkdir -p ${lib.escapeShellArg cfg.dataDir}; ln -sf ${calcurseConf} ${lib.escapeShellArg "${cfg.dataDir}/conf"}' \
+        --add-flags "-D ${lib.escapeShellArg cfg.dataDir}"
     '';
   };
 in
