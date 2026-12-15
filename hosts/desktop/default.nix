@@ -25,10 +25,7 @@
 
       # CLI
       my.home.btop.enable = true;
-      my.home.calcurse = {
-        enable = true;
-        dataDir = "/home/${username}/Documents/IDDQD/.calcurse";
-      };
+      my.home.calcurse.enable = true;
       my.home.diskwatch.enable = true;
       my.home.fastfetch.enable = true;
       my.home.neovim.enable = true;

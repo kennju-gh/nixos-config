@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.my.home.calcurse;
-  parentDir = dirOf cfg.dataDir;
+  dataDir = "${config.home.homeDirectory}/.local/share/calcurse";
 
   calcurseConf = pkgs.writeText "conf" ''
     appearance.calendarview=monthly
@@ -41,7 +41,7 @@ let
     general.systemevents=yes
     notification.command=sh -c 'TEXT=$(calcurse --next | tail -n +2 | xargs); ACTION=$(notify-send -a "Calendar" --action="default=Open" "Calendar" "$TEXT"); [ "$ACTION" = "default" ] && kitty --app-id floating-calcurse -e calcurse' &
     notification.notifyall=flagged-only
-    notification.warning=60
+    notification.warning=300
   '';
 
   calcurseWrapped = pkgs.symlinkJoin {
@@ -50,20 +50,14 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/calcurse \
-        --run 'if [ ! -d ${lib.escapeShellArg parentDir} ]; then notify-send -u normal "Calendar" "Parent directory ${parentDir} does not exist yet."; exit 1; fi; mkdir -p ${lib.escapeShellArg cfg.dataDir}; ln -sf ${calcurseConf} ${lib.escapeShellArg "${cfg.dataDir}/conf"}' \
-        --add-flags "-D ${lib.escapeShellArg cfg.dataDir}"
+        --run 'mkdir -p ${lib.escapeShellArg dataDir}; ln -sf ${calcurseConf} ${lib.escapeShellArg "${dataDir}/conf"}' \
+        --add-flags "-D ${lib.escapeShellArg dataDir}"
     '';
   };
 in
 {
   options.my.home.calcurse = {
     enable = lib.mkEnableOption "calcurse";
-
-    dataDir = lib.mkOption {
-      type = lib.types.str;
-      default = "${config.home.homeDirectory}/.local/share/calcurse";
-      description = "Directory where calcurse stores its data";
-    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -75,7 +69,6 @@ in
       Unit = {
         Description = "Start calcurse background daemon on login";
         After = [ "graphical-session.target" ];
-        ConditionPathExists = parentDir;
       };
       Service = {
         Type = "forking";
