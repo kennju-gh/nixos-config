@@ -47,6 +47,7 @@ in
     ];
 
     systemd.services.podman = {
+      unitConfig.RequiresMountsFor = [ "/var/lib/containers/storage" ];
       after = [ "systemd-tmpfiles-setup.service" ];
       requires = [ "systemd-tmpfiles-setup.service" ];
     };

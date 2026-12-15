@@ -23,6 +23,7 @@ in
     ];
 
     systemd.services.docker = {
+      unitConfig.RequiresMountsFor = [ "/var/lib/docker" ];
       after = [ "systemd-tmpfiles-setup.service" ];
       requires = [ "systemd-tmpfiles-setup.service" ];
     };

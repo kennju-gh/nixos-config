@@ -51,10 +51,7 @@ in
     ];
 
     systemd.services.libvirtd = {
-      unitConfig.RequiresMountsFor = [
-        "/.vm"
-        "/var/lib/libvirt/images"
-      ];
+      unitConfig.RequiresMountsFor = [ "/var/lib/libvirt/images" ];
       after = [ "systemd-tmpfiles-setup.service" ];
       requires = [ "systemd-tmpfiles-setup.service" ];
     };
