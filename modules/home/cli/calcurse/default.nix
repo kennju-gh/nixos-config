@@ -72,7 +72,6 @@ in
       };
       Service = {
         Type = "forking";
-        Environment = "PATH=/run/current-system/sw/bin:${config.home.profileDirectory}/bin";
         ExecStart = "${calcurseWrapped}/bin/calcurse --daemon";
         Restart = "no";
       };
