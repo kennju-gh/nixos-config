@@ -16,5 +16,10 @@ in
     home.packages = [
       pkgs.obsidian
     ];
+
+    systemd.user.tmpfiles.rules = [
+      "d ${config.home.homeDirectory}/Documents 0755 - - -"
+      "d ${config.home.homeDirectory}/Documents/IDDQD 0755 - - -"
+    ];
   };
 }

@@ -38,13 +38,19 @@ in
     };
 
     systemd.services.restic-backups-obsidian = {
-      unitConfig.ConditionPathIsMountPoint = "/mnt/DATA";
+      unitConfig = {
+        ConditionPathIsMountPoint = "/mnt/DATA";
+        ConditionPathExists = "/home/${username}/Documents/IDDQD";
+      };
       after = [ "create-restic-dir.service" ];
       wants = [ "create-restic-dir.service" ];
     };
 
     systemd.services.restic-backups-keepass = {
-      unitConfig.ConditionPathIsMountPoint = "/mnt/DATA";
+      unitConfig = {
+        ConditionPathIsMountPoint = "/mnt/DATA";
+        ConditionPathExists = "/home/${username}/Documents/IDKFA";
+      };
       after = [ "create-restic-dir.service" ];
       wants = [ "create-restic-dir.service" ];
     };

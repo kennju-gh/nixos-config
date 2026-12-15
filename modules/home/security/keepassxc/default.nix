@@ -15,5 +15,10 @@ in
     programs.keepassxc = {
       enable = true;
     };
+
+    systemd.user.tmpfiles.rules = [
+      "d ${config.home.homeDirectory}/Documents 0755 - - -"
+      "d ${config.home.homeDirectory}/Documents/IDKFA 0700 - - -"
+    ];
   };
 }
