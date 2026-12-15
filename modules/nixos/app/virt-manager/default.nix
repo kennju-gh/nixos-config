@@ -56,6 +56,7 @@ in
         "/var/lib/libvirt/images"
       ];
       after = [ "systemd-tmpfiles-setup.service" ];
+      requires = [ "systemd-tmpfiles-setup.service" ];
     };
   };
 }

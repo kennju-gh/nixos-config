@@ -21,5 +21,10 @@ in
       "d /var/lib/docker 0711 root root - -"
       "h /var/lib/docker - - - - +C"
     ];
+
+    systemd.services.docker = {
+      after = [ "systemd-tmpfiles-setup.service" ];
+      requires = [ "systemd-tmpfiles-setup.service" ];
+    };
   };
 }

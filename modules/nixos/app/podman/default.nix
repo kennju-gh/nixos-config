@@ -45,5 +45,10 @@ in
       "d /home/${username}/.local/share/containers 0700 ${username} users - -"
       "d /home/${username}/.local/share/containers/storage 0700 ${username} users - -"
     ];
+
+    systemd.services.podman = {
+      after = [ "systemd-tmpfiles-setup.service" ];
+      requires = [ "systemd-tmpfiles-setup.service" ];
+    };
   };
 }
