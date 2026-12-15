@@ -39,9 +39,9 @@ let
     general.multipledays=yes
     general.periodicsave=0
     general.systemevents=yes
-    notification.command=sh -c 'ACTION=$(notify-send -a "Calendar" --action="default=Open" "Calendar" "$1"); [ "$ACTION" = "default" ] && kitty --app-id floating-calcurse -e calcurse' _ "%s" &
+    notification.command=sh -c 'TEXT=$(calcurse --next | tail -n +2 | xargs); ACTION=$(notify-send -a "Calendar" --action="default=Open" "Calendar" "$TEXT"); [ "$ACTION" = "default" ] && kitty --app-id floating-calcurse -e calcurse' &
     notification.notifyall=flagged-only
-    notification.warning=0
+    notification.warning=60
   '';
 
   calcurseWrapped = pkgs.symlinkJoin {
