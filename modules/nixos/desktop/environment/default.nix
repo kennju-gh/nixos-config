@@ -56,6 +56,8 @@ in
       # Session variables
       GTK_A11Y = "none";
       NO_AT_BRIDGE = "1";
+      GIO_USE_VFS = "gvfs";
+      GVFS_DISABLE_FUSE = "0";
 
       # Wayland variables
       NIXOS_OZONE_WL = "1";
