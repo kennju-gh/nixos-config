@@ -6,6 +6,7 @@
 let
   cfg = config.my.home.waybar;
   hasTomat = config.my.home.tomat.enable;
+  hasCalcurse = config.my.home.calcurse.enable;
   hasCpuTemp = cfg.hwmon.cpu != null;
   hasGpuTemp = cfg.hwmon.gpu != null;
 in
@@ -126,6 +127,7 @@ in
           "clock" = {
             format = "{:%a %d.%m.%Y ~ %H:%M}";
             tooltip = false;
+            on-click = lib.mkIf hasCalcurse "kitty --app-id floating-calcurse -e calcurse";
           };
 
           "tray" = {

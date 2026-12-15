@@ -26,6 +26,11 @@ window-rule {
 }
 
 window-rule {
+    match app-id=r#"floating-calcurse"#
+    open-floating true
+}
+
+window-rule {
     match app-id=r#"code"#
     open-maximized true
 }

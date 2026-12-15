@@ -46,6 +46,7 @@
 
       # CLI
       my.home.btop.enable = true;
+      my.home.calcurse.enable = false; # disabled
       my.home.diskwatch.enable = true;
       my.home.fastfetch.enable = true;
       my.home.neovim.enable = false; # disabled

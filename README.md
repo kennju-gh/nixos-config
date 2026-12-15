@@ -19,7 +19,7 @@ The configuration manages three machine profiles via the `lib/mkHost.nix` factor
 
 *   **`desktop`**: The primary desktop workstation.
     *   *Features*: Full work and gaming setup, streaming (OBS, Sunshine), audio production (Carla, Reaper, Yabridge), and heavy DevOps tooling.
-*   **`laptop`**: A lightweight laptop setup.
+*   **`laptop`** *(Planned)*: A lightweight laptop setup.
     *   *Features*: Core essentials, but excludes heavy desktop-specific modules.
 *   **`console`** *(Planned)*: A dedicated living room console build.
     *   *Features*: Built on **Jovian-NixOS** for a SteamOS-like experience. Boots directly into Steam Gaming Mode with Gamescope and Decky Loader, with Niri as a desktop fallback.
@@ -48,9 +48,9 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`user/`**: User account definition and Home Manager integration.
 
 ### Home Manager Modules (`modules/home/`)
-*   **`backup/`**: `rsync` configuration.
-*   **`browser/`**: `firefox` setup.
-*   **`cli/`**: Command-line tools (`btop`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
+*   **`backup/`**: Backup and sync utilities (`rsync`).
+*   **`browser/`**: Web browsers (`firefox`).
+*   **`cli/`**: Command-line tools (`btop`, `calcurse`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
 *   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
 *   **`device/`**: Device-specific tools (`ios`).
 *   **`devops/`**: DevOps tooling (`ansible`, `gh`, `git`, `glab`, `go`, `json-yaml`, `just`, `kubernetes`, `lazydocker`, `lazygit`, `lint`, `mosh`, `python`, `terraform`, `trivy`, `vscode`).

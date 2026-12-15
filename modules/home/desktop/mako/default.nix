@@ -31,6 +31,15 @@ in
         markup = true;
         layer = "top";
         group-by = "app-name";
+        on-button-left = "invoke-default-action";
+        on-button-right = "dismiss";
+
+        "app-name=Calendar" = {
+          default-timeout = 0;
+          ignore-timeout = true;
+          group-by = "none";
+          border-color = lib.mkForce colors.base0D;
+        };
       };
     };
   };

@@ -9,6 +9,7 @@
 
     # CLI
     ./cli/btop
+    ./cli/calcurse
     ./cli/diskwatch
     ./cli/fastfetch
     ./cli/neovim
