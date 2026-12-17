@@ -49,6 +49,7 @@
     ./devops/lint
     ./devops/mosh
     ./devops/python
+    ./devops/rust
     ./devops/terraform
     ./devops/trivy
     ./devops/vscode

@@ -104,6 +104,7 @@
       my.home.lint.enable = false; # disabled
       my.home.mosh.enable = false; # disabled
       my.home.python.enable = false; # disabled
+      my.home.rust.enable = false; # disabled
       my.home.terraform.enable = false; # disabled
       my.home.trivy.enable = false; # disabled
       my.home.vscode.enable = false; # disabled

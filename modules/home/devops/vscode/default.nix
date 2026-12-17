@@ -34,6 +34,7 @@ in
             ms-vscode.makefile-tools
             redhat.ansible
             redhat.vscode-yaml
+            # rust-lang.rust-analyzer
             saoudrizwan.claude-dev
             timonwong.shellcheck
             skellock.just
@@ -99,6 +100,12 @@ in
               "shadow" = true;
             };
           };
+          # "rust-analyzer.check.command" = "clippy";
+          # "rust-analyzer.cargo.features" = "all";
+          # "[rust]" = {
+          #   "editor.formatOnSave" = true;
+          #   "editor.defaultFormatter" = "rust-lang.rust-analyzer";
+          # };
         };
       };
     };
