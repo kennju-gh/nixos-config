@@ -6,6 +6,33 @@
 }:
 let
   cfg = config.my.system.zapret2;
+
+  generalHosts = [
+    "cloudflare-ech.com"
+    "encryptedsni.com"
+    "cloudflareinsights.com"
+    "cloudflarestream.com"
+    "cloudfront.net"
+    "frankerfacez.com"
+    "ffzap.com"
+    "betterttv.net"
+    "7tv.app"
+    "7tv.io"
+    "live-video.net"
+    "twitch.tv"
+    "ttvnw.net"
+    "jtvnw.net"
+    "steampowered.com"
+    "steamcommunity.com"
+    "steamstatic.com"
+    "steamcontent.com"
+    "steamvideo.com"
+    "akamaihd.net"
+    "steam-chat.com"
+    "steamgames.com"
+    "steamusercontent.com"
+    "steamdeck.com"
+  ];
 in
 {
   options.my.system.zapret2 = {
@@ -15,7 +42,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
-      "zapret2/lists".source = ./configs/lists;
     };
 
     services.zapret2 = {
@@ -95,6 +121,24 @@ in
           ];
         };
 
+        youtube-quic = {
+          priority = 350;
+          hosts.include = [
+            "youtube.com"
+            "youtu.be"
+            "googlevideo.com"
+            "ytimg.com"
+            "ggpht.com"
+          ];
+          parameters = [
+            "--filter-udp=443"
+            "--filter-l7=quic"
+            "--payload=quic_initial"
+            "--blob=quic_google:@/etc/zapret2/bin/quic_initial_www_google_com.bin"
+            "--lua-desync=fake:blob=quic_google:repeats=6"
+          ];
+        };
+
         youtube-video = {
           priority = 400;
           hosts.include = [ "googlevideo.com" ];
@@ -108,11 +152,11 @@ in
 
         steam-quic = {
           priority = 1400;
+          hosts.include = generalHosts;
           parameters = [
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
-            "--hostlist=/etc/zapret2/lists/list-general.txt"
             "--blob=quic_steam:@/etc/zapret2/bin/quic_initial_steamcommunity_com.bin"
             "--lua-desync=fake:blob=quic_steam:repeats=6"
           ];
@@ -120,10 +164,10 @@ in
 
         general = {
           priority = 1500;
+          hosts.include = generalHosts;
           parameters = [
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
-            "--hostlist=/etc/zapret2/lists/list-general.txt"
             "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];

@@ -267,7 +267,6 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # temporarily disabled
-    my.system.zapret.enable = false; # temporarily disabled
     my.system.zapret2.enable = true;
 
     # Security
