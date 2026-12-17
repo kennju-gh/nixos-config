@@ -7,6 +7,8 @@
 let
   cfg = config.my.home.lint;
 
+  # hadolint in nixpkgs is broken and unmaintained; using upstream binary.
+  # Replace with pkgs.hadolint when nixpkgs fixes it.
   hadolint-bin = pkgs.stdenv.mkDerivation {
     pname = "hadolint";
     version = "2.16.1";
