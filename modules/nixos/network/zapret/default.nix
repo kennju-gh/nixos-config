@@ -14,8 +14,8 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.etc = {
-      "zapret/bin".source = ./config/bin;
-      "zapret/lists".source = ./config/lists;
+      "zapret/bin".source = ./configs/bin;
+      "zapret/lists".source = ./configs/lists;
     };
 
     services.zapret = {
@@ -32,10 +32,9 @@ in
         # Google / YouTube (TCP 443)
         "--filter-tcp=443"
         "--hostlist=/etc/zapret/lists/list-google.txt"
-        "--dpi-desync=fake,fakedsplit"
-        "--dpi-desync-split-pos=midsld"
-        "--dpi-desync-fooling=ts"
-        "--dpi-desync-fake-tls-mod=rnd,dupsid,rndsni,padencap"
+        "--dpi-desync=multisplit"
+        "--dpi-desync-split-pos=10,midsld"
+        "--dpi-desync-split-seqovl=1"
         "--new"
 
         # Discord Voice (UDP)

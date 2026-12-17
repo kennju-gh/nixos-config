@@ -44,6 +44,7 @@
     ./network/openssh
     ./network/tailscale
     ./network/zapret
+    ./network/zapret2
 
     # Security
     ./security/hyprlock

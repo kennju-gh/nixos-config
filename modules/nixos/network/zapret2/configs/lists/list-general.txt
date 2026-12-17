@@ -1,5 +1,4 @@
 # General
-
 cloudflare-ech.com
 encryptedsni.com
 cloudflareaccess.com
