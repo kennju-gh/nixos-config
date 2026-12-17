@@ -29,7 +29,8 @@ in
             "--filter-udp=19294-19344,50000-65535"
             "--filter-l7=discord,stun"
             "--payload=discord_ip_discovery,stun"
-            "--lua-desync=fake:blob=/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin:repeats=6"
+            "--blob=discord_udp:@/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin"
+            "--lua-desync=fake:blob=discord_udp:repeats=6"
           ];
         };
 
@@ -65,7 +66,8 @@ in
             "--filter-tcp=443,2053,2083,2087,2096,8443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=fake:blob=/etc/zapret2/bin/tls_clienthello_max_ru.bin:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -112,7 +114,7 @@ in
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
             "--hostlist=/etc/zapret2/lists/list-general.txt"
-            "--lua-desync=fake:blob=/etc/zapret2/bin/tls_clienthello_max_ru.bin:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
