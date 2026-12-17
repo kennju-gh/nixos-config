@@ -1,3 +1,5 @@
+# General
+
 cloudflare-ech.com
 encryptedsni.com
 cloudflareaccess.com
@@ -48,3 +50,18 @@ betterttv.net
 localizeapi.com
 klipy.com
 live-video.net
+
+# Twitch
+twitch.tv
+ttvnw.net
+jtvnw.net
+
+# Steam
+steampowered.com
+steamcommunity.com
+steamstatic.com
+steamcontent.com
+steam-chat.com
+steamgames.com
+steamusercontent.com
+steamdeck.com
