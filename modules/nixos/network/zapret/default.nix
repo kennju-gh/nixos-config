@@ -24,28 +24,18 @@ in
 
       udpSupport = true;
       udpPorts = [
-        "443"
         "19294:19344"
         "50000:65535"
       ];
 
       params = [
-        # YouTube (QUIC / UDP 443)
-        "--filter-udp=443"
-        "--hostlist=/etc/zapret/lists/list-general.txt"
-        "--dpi-desync=fake"
-        "--dpi-desync-repeats=6"
-        "--dpi-desync-fake-quic=/etc/zapret/bin/quic_initial_www_google_com_2.bin"
-        "--new"
-
         # Google / YouTube (TCP 443)
         "--filter-tcp=443"
         "--hostlist=/etc/zapret/lists/list-google.txt"
-        "--ip-id=zero"
-        "--dpi-desync=hostfakesplit"
-        "--dpi-desync-repeats=4"
+        "--dpi-desync=fake,fakedsplit"
+        "--dpi-desync-split-pos=midsld"
         "--dpi-desync-fooling=ts"
-        "--dpi-desync-hostfakesplit-mod=host=www.google.com"
+        "--dpi-desync-fake-tls-mod=rnd,dupsid,rndsni,padencap"
         "--new"
 
         # Discord Voice (UDP)
