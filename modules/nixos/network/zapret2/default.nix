@@ -91,7 +91,7 @@ in
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multisplit:pos=1,midsld:seqovl=1"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
           ];
         };
 
@@ -102,7 +102,19 @@ in
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
+          ];
+        };
+
+        steam-quic = {
+          priority = 1400;
+          parameters = [
+            "--filter-udp=443"
+            "--filter-l7=quic"
+            "--payload=quic_initial"
+            "--hostlist=/etc/zapret2/lists/list-general.txt"
+            "--blob=quic_steam:@/etc/zapret2/bin/quic_initial_steamcommunity_com.bin"
+            "--lua-desync=fake:blob=quic_steam:repeats=6"
           ];
         };
 
@@ -120,7 +132,7 @@ in
 
       firewall = {
         interfaces = [ "enp6s0" ];
-        maxPackets = 16;
+        maxPackets = 64;
         queue = 200;
         desyncFwmark = "0x40000000";
       };
