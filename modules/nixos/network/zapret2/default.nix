@@ -134,7 +134,7 @@ in
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
-            "--blob=quic_google:@/etc/zapret2/bin/quic_initial_www_google_com.bin"
+            "--blob=quic_google:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
             "--lua-desync=fake:blob=quic_google:repeats=6"
           ];
         };
@@ -146,7 +146,9 @@ in
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
+            "--blob=tls_google:@/etc/zapret2/bin/tls_clienthello_www_google_com_2.bin"
+            "--lua-desync=fake:blob=tls_google:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--lua-desync=multisplit:pos=2,midsld:seqovl=1:seqovl_pattern=tls_google"
           ];
         };
 
