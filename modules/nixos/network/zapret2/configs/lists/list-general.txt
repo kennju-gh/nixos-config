@@ -1,4 +1,3 @@
-# General
 cloudflare-ech.com
 encryptedsni.com
 cloudflareaccess.com
@@ -17,30 +16,6 @@ cloudflarestorage.com
 cloudflarestream.com
 cloudflaretest.com
 cloudfront.net
-dis.gd
-discord-attachments-uploads-prd.storage.googleapis.com
-discord.app
-discord.co
-discord.com
-discord.design
-discord.dev
-discord.gift
-discord.gifts
-discord.gg
-discord.media
-discord.new
-discord.store
-discord.status
-discord-activities.com
-discordactivities.com
-discordapp.com
-discordapp.net
-discordcdn.com
-discordmerch.com
-discordpartygames.com
-discordsays.com
-discordsez.com
-discordstatus.com
 frankerfacez.com
 ffzap.com
 betterttv.net
@@ -49,13 +24,9 @@ betterttv.net
 localizeapi.com
 klipy.com
 live-video.net
-
-# Twitch
 twitch.tv
 ttvnw.net
 jtvnw.net
-
-# Steam
 steampowered.com
 steamcommunity.com
 steamstatic.com

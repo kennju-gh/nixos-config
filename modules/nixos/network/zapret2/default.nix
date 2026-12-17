@@ -14,6 +14,7 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.etc = {
+      "zapret2/bin".source = ./configs/bin;
       "zapret2/lists".source = ./configs/lists;
     };
 
@@ -25,27 +26,46 @@ in
         discord-voice = {
           priority = 100;
           parameters = [
-            "--filter-udp=50000-65535"
+            "--filter-udp=19294-19344,50000-65535"
             "--filter-l7=discord,stun"
             "--payload=discord_ip_discovery,stun"
-            "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=6"
+            "--lua-desync=fake:blob=/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin:repeats=6"
           ];
         };
 
         discord-media = {
           priority = 200;
           hosts.include = [
+            "dis.gd"
+            "discord-attachments-uploads-prd.storage.googleapis.com"
+            "discord.app"
+            "discord.co"
             "discord.com"
+            "discord.design"
+            "discord.dev"
+            "discord.gift"
+            "discord.gifts"
             "discord.gg"
             "discord.media"
+            "discord.new"
+            "discord.store"
+            "discord.status"
+            "discord-activities.com"
+            "discordactivities.com"
             "discordapp.com"
             "discordapp.net"
+            "discordcdn.com"
+            "discordmerch.com"
+            "discordpartygames.com"
+            "discordsays.com"
+            "discordsez.com"
+            "discordstatus.com"
           ];
           parameters = [
             "--filter-tcp=443,2053,2083,2087,2096,8443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=fake:blob=fake_default_tls:tcp_ts_up:repeats=6"
+            "--lua-desync=fake:blob=/etc/zapret2/bin/tls_clienthello_max_ru.bin:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -53,15 +73,23 @@ in
         youtube-ui = {
           priority = 300;
           hosts.include = [
+            "google.com"
+            "google.ru"
+            "googleapis.com"
+            "gstatic.com"
+            "googleusercontent.com"
+            "ggpht.com"
             "youtube.com"
-            "youtubei.googleapis.com"
+            "youtu.be"
             "ytimg.com"
+            "youtube-nocookie.com"
+            "youtubekids.com"
           ];
           parameters = [
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multisplit:pos=10,midsld:seqovl=1"
+            "--lua-desync=multisplit:pos=1,midsld:seqovl=1"
           ];
         };
 
@@ -78,27 +106,13 @@ in
           ];
         };
 
-        youtube-quic = {
-          priority = 500;
-          hosts.include = [
-            "googlevideo.com"
-            "youtube.com"
-          ];
-          parameters = [
-            "--filter-udp=443"
-            "--filter-l7=quic"
-            "--payload=quic_initial"
-            "--lua-desync=fake:blob=fake_default_quic:repeats=6"
-          ];
-        };
-
         general = {
           priority = 1500;
           parameters = [
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
             "--hostlist=/etc/zapret2/lists/list-general.txt"
-            "--lua-desync=fake:blob=fake_default_tls:tcp_ts_up:repeats=6"
+            "--lua-desync=fake:blob=/etc/zapret2/bin/tls_clienthello_max_ru.bin:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
