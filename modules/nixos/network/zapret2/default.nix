@@ -128,6 +128,7 @@ in
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=2"
             "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
           ];
         };
@@ -158,9 +159,6 @@ in
 
       firewall = {
         interfaces = [ "enp6s0" ];
-        maxPackets = 64;
-        queue = 200;
-        desyncFwmark = "0x40000000";
       };
     };
   };
