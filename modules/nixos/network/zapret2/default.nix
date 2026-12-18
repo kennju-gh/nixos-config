@@ -42,7 +42,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
-      "zapret2/lua".source = ./configs/lua;
     };
 
     services.zapret2 = {
@@ -118,7 +117,7 @@ in
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts=-600000:ip_id=zero:repeats=4"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
           ];
         };
 
@@ -126,14 +125,10 @@ in
           priority = 400;
           hosts.include = [ "googlevideo.com" ];
           parameters = [
-            "--ipcache-hostname=1"
-            "--lua-init=@/etc/zapret2/lua/wssize-retry.lua"
             "--filter-tcp=443"
-            "--payload=all"
-            "--lua-desync=wssize_first_retry"
-            "--lua-desync=wssize_fixer:wsize=1:scale=1"
+            "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
           ];
         };
 
@@ -163,7 +158,7 @@ in
 
       firewall = {
         interfaces = [ "enp6s0" ];
-        maxPackets = 512;
+        maxPackets = 64;
         queue = 200;
         desyncFwmark = "0x40000000";
       };
