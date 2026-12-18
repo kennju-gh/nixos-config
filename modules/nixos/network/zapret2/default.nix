@@ -121,34 +121,16 @@ in
           ];
         };
 
-        youtube-quic = {
-          priority = 350;
-          hosts.include = [
-            "youtube.com"
-            "youtu.be"
-            "googlevideo.com"
-            "ytimg.com"
-            "ggpht.com"
-          ];
-          parameters = [
-            "--filter-udp=443"
-            "--filter-l7=quic"
-            "--payload=quic_initial"
-            "--blob=quic_google:@/etc/zapret2/bin/quic_initial_www_google_com_3.bin"
-            "--lua-desync=fake:blob=quic_google:repeats=6"
-          ];
-        };
-
         youtube-video = {
           priority = 400;
           hosts.include = [ "googlevideo.com" ];
           parameters = [
             "--filter-tcp=443"
             "--filter-l7=tls"
+            "--lua-desync=wssize:wsize=1:scale=6"
             "--payload=tls_client_hello"
-            "--blob=tls_google:@/etc/zapret2/bin/tls_clienthello_www_google_com_3.bin"
-            "--lua-desync=fake:blob=tls_google:tcp_ts_up:tcp_seq=-10000:repeats=6"
-            "--lua-desync=multisplit:pos=2,midsld:seqovl=1:seqovl_pattern=tls_google"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:repeats=1:tls_mod=sni=www.google.com"
+            "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
 

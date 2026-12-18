@@ -25,6 +25,7 @@ in
         enable = true;
         dns = "systemd-resolved";
       };
+      enableIPv6 = false;
 
       useDHCP = lib.mkDefault true;
       firewall.checkReversePath = "loose";
