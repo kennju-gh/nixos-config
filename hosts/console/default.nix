@@ -1,6 +1,5 @@
 {
   username,
-  inputs,
   pkgs,
   ...
 }:
@@ -9,29 +8,9 @@
     # ./hardware.nix # uncomment after running nixos-generate-config
     # ../common/filesystems.nix
     ../../modules/disko/btrfs-layout.nix
-    inputs.jovian.nixosModules.default
   ];
 
   config = {
-
-    # == SteamOS mode
-    # -- Enable Jovian features here:
-
-    # Jovian
-    jovian = {
-      hardware.has.amd.gpu = true;
-      steam = {
-        enable = true;
-        autoStart = true;
-        user = username;
-        desktopSession = "niri";
-      };
-      steamos = {
-        enableZram = false; # using zswap + swapfile from my.system.swap
-        enableEarlyOOM = false; # using systemd-oomd from my.system.oomd
-      };
-      decky-loader.enable = true;
-    };
 
     # == User modules (Home Manager)
     # -- Enable user-level features here:
@@ -218,6 +197,11 @@
     my.system.environment.enable = true;
     my.system.fonts.enable = true;
     my.system.getty.enable = false; # disabled
+    my.system.jovian = {
+      enable = true;
+      user = username;
+      desktopSession = "niri";
+    };
     my.system.niri.enable = true;
     my.system.stylix.enable = true;
     my.system.uwsm.enable = false; # disabled
@@ -261,6 +245,7 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # disabled
+    my.system.zapret-rust.enable = false; # disabled
     my.system.zapret2.enable = false; # disabled
 
     # Security
