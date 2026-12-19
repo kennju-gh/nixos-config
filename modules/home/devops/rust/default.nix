@@ -19,7 +19,7 @@ in
       pkgs.rustfmt
       pkgs.clippy
       pkgs.rust-analyzer
-      pkgs.rust-src
+      pkgs.rustPlatform.rustLibSrc
     ];
 
     home.sessionVariables = {
