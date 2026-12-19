@@ -33,6 +33,21 @@ let
     "steamusercontent.com"
     "steamdeck.com"
   ];
+
+  youtubeHosts = [
+    "google.com"
+    "google.ru"
+    "googleapis.com"
+    "gstatic.com"
+    "googleusercontent.com"
+    "ggpht.com"
+    "youtube.com"
+    "youtu.be"
+    "ytimg.com"
+    "youtube-nocookie.com"
+    "youtubekids.com"
+    "googlevideo.com"
+  ];
 in
 {
   options.my.system.zapret2 = {
@@ -98,6 +113,21 @@ in
           ];
         };
 
+        youtube-quic = {
+          priority = 290;
+          hosts.include = youtubeHosts;
+          parameters = [
+            "--filter-udp=443"
+            "--filter-l7=quic"
+            "--payload=quic_initial"
+            "--blob=quic_google2:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
+            "--blob=quic_google3:@/etc/zapret2/bin/quic_initial_www_google_com_3.bin"
+            "--lua-desync=fake:blob=quic_google2:repeats=4"
+            "--lua-desync=fake:blob=quic_google3:repeats=1"
+            "--lua-desync=udplen:increment=32:min=1200:max=1300"
+          ];
+        };
+
         youtube-ui = {
           priority = 300;
           hosts.include = [
@@ -123,9 +153,7 @@ in
 
         youtube-video = {
           priority = 400;
-          hosts.include = [
-            "googlevideo.com"
-          ];
+          hosts.include = [ "googlevideo.com" ];
           parameters = [
             "--filter-tcp=443"
             "--filter-l7=tls"
