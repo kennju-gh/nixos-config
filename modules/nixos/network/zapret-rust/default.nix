@@ -36,6 +36,18 @@ in
       default = "nftables";
       description = "Firewall backend for zapret-rust";
     };
+
+    gamefilterTcp = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Enable TCP gamefilter for zapret-rust";
+    };
+
+    gamefilterUdp = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Enable UDP gamefilter for zapret-rust";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -45,9 +57,12 @@ in
 
     services.zapret-rust = {
       enable = true;
+      nfqwsPackage = pkgs.zapret2;
       interface = cfg.interface;
       strategy = cfg.strategy;
       backend = cfg.backend;
+      gamefilterTcp = cfg.gamefilterTcp;
+      gamefilterUdp = cfg.gamefilterUdp;
     };
   };
 }

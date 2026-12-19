@@ -271,7 +271,9 @@
     my.system.zapret-rust = {
       enable = true;
       interface = "enp6s0";
-      strategy = "general.bat";
+      strategy = "general (ALT11).bat";
+      gamefilterTcp = true;
+      gamefilterUdp = true;
     };
     my.system.zapret2.enable = false; # temporarily disabled
 
