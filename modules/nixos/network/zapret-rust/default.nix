@@ -57,7 +57,6 @@ in
 
     services.zapret-rust = {
       enable = true;
-      nfqwsPackage = pkgs.zapret2;
       interface = cfg.interface;
       strategy = cfg.strategy;
       backend = cfg.backend;
