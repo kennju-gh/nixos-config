@@ -217,6 +217,7 @@
       autologin = true;
       session = "niri.desktop";
     };
+    my.system.jovian.enable = false; # disabled
     my.system.niri.enable = true;
     my.system.stylix.enable = true;
     my.system.uwsm.enable = true;
