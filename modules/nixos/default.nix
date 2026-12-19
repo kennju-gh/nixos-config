@@ -24,6 +24,7 @@
     ./desktop/environment
     ./desktop/fonts
     ./desktop/getty
+    ./desktop/jovian
     ./desktop/niri
     ./desktop/stylix
     ./desktop/uwsm
@@ -43,6 +44,7 @@
     ./network/network
     ./network/openssh
     ./network/tailscale
+    ./network/zapret-rust
     ./network/zapret2
 
     # Security

@@ -34,6 +34,11 @@
       url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zapret-rust = {
+      url = "github:Sergeydigl3/zapret-discord-youtube-rust";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

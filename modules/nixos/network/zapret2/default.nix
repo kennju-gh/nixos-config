@@ -123,7 +123,9 @@ in
 
         youtube-video = {
           priority = 400;
-          hosts.include = [ "googlevideo.com" ];
+          hosts.include = [
+            "googlevideo.com"
+          ];
           parameters = [
             "--filter-tcp=443"
             "--filter-l7=tls"

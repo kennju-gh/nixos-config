@@ -90,7 +90,7 @@
       my.home.lint.enable = true;
       my.home.mosh.enable = true;
       my.home.python.enable = true;
-      my.home.rust.enable = false; # temporarily disabled
+      my.home.rust.enable = true;
       my.home.terraform.enable = true;
       my.home.trivy.enable = true;
       my.home.vscode.enable = true;
@@ -267,7 +267,12 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # temporarily disabled
-    my.system.zapret2.enable = true;
+    my.system.zapret-rust = {
+      enable = true;
+      interface = "enp6s0";
+      strategy = "general.bat";
+    };
+    my.system.zapret2.enable = false; # temporarily disabled
 
     # Security
     my.system.hyprlock.enable = true;
