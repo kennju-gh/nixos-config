@@ -22,13 +22,16 @@ in
       enable = true;
       package = pkgs.zapret2;
 
+      extraOptions = [
+        "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
+      ];
+
       profiles = {
         discord-voice = {
           priority = 100;
           parameters = [
             "--filter-udp=19294-19344,50000-65535"
-            "--filter-l7=discord,stun"
-            "--payload=discord_ip_discovery,stun"
+            "--out-range=-n3"
             "--blob=discord_udp:@/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin"
             "--lua-desync=fake:blob=discord_udp:repeats=2"
           ];
@@ -42,7 +45,7 @@ in
             "--filter-l7=tls"
             "--payload=tls_client_hello"
             "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
-            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -50,8 +53,8 @@ in
         youtube-quic = {
           priority = 290;
           parameters = [
-            "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-udp=443"
+            "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-l7=quic"
             "--payload=quic_initial"
             "--blob=quic_google2:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
@@ -64,9 +67,13 @@ in
           parameters = [
             "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-tcp=443"
-            "--filter-l7=tls"
+            "--payload=all"
+            "--lua-desync=circular:fails=1:retrans=1:time=60"
             "--payload=tls_client_hello"
-            "--lua-desync=hostfakesplit:host=www.google.com:ip_autottl=-1,3-20:ip_id=zero:repeats=6"
+            "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1:strategy=1"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2"
+            "--lua-desync=fake:blob=fake_default_tls:ip_autottl=-1,3-20:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=3"
+            "--lua-desync=hostfakesplit:host=www.google.com:ip_id=zero:tcp_ts=-600000:repeats=4:strategy=4"
           ];
         };
 
@@ -89,7 +96,7 @@ in
             "--hostlist=/etc/zapret2/list/list-steam.txt"
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
-            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -97,7 +104,7 @@ in
 
       firewall = {
         interfaces = [ "enp6s0" ];
-        maxPackets = 9;
+        maxPackets = 16;
       };
     };
   };
