@@ -22,14 +22,11 @@ in
       enable = true;
       package = pkgs.zapret2;
 
-      extraOptions = [
-        "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
-      ];
-
       profiles = {
         discord-voice = {
-          priority = 100;
+          priority = 50;
           parameters = [
+            "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
             "--filter-udp=19294-19344,50000-65535"
             "--out-range=-n3"
             "--blob=discord_udp:@/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin"
@@ -69,6 +66,7 @@ in
             "--filter-tcp=443"
             "--payload=all"
             "--lua-desync=circular:fails=1:retrans=1:time=60"
+            "--lua-desync=wssize_fixer:wsize=1:scale=6"
             "--payload=tls_client_hello"
             "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1:strategy=1"
             "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2"
