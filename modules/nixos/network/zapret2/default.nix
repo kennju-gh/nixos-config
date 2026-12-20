@@ -6,48 +6,6 @@
 }:
 let
   cfg = config.my.system.zapret2;
-
-  generalHosts = [
-    "cloudflare-ech.com"
-    "encryptedsni.com"
-    "cloudflareinsights.com"
-    "cloudflarestream.com"
-    "cloudfront.net"
-    "frankerfacez.com"
-    "ffzap.com"
-    "betterttv.net"
-    "7tv.app"
-    "7tv.io"
-    "live-video.net"
-    "twitch.tv"
-    "ttvnw.net"
-    "jtvnw.net"
-    "steampowered.com"
-    "steamcommunity.com"
-    "steamstatic.com"
-    "steamcontent.com"
-    "steamvideo.com"
-    "akamaihd.net"
-    "steam-chat.com"
-    "steamgames.com"
-    "steamusercontent.com"
-    "steamdeck.com"
-  ];
-
-  youtubeHosts = [
-    "google.com"
-    "google.ru"
-    "googleapis.com"
-    "gstatic.com"
-    "googleusercontent.com"
-    "ggpht.com"
-    "youtube.com"
-    "youtu.be"
-    "ytimg.com"
-    "youtube-nocookie.com"
-    "youtubekids.com"
-    "googlevideo.com"
-  ];
 in
 {
   options.my.system.zapret2 = {
@@ -57,6 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
+      "zapret2/list".source = ./configs/list;
     };
 
     services.zapret2 = {
@@ -77,33 +36,8 @@ in
 
         discord-media = {
           priority = 200;
-          hosts.include = [
-            "dis.gd"
-            "discord-attachments-uploads-prd.storage.googleapis.com"
-            "discord.app"
-            "discord.co"
-            "discord.com"
-            "discord.design"
-            "discord.dev"
-            "discord.gift"
-            "discord.gifts"
-            "discord.gg"
-            "discord.media"
-            "discord.new"
-            "discord.store"
-            "discord.status"
-            "discord-activities.com"
-            "discordactivities.com"
-            "discordapp.com"
-            "discordapp.net"
-            "discordcdn.com"
-            "discordmerch.com"
-            "discordpartygames.com"
-            "discordsays.com"
-            "discordsez.com"
-            "discordstatus.com"
-          ];
           parameters = [
+            "--hostlist=/etc/zapret2/list/list-discord.txt"
             "--filter-tcp=443,2053,2083,2087,2096,8443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
@@ -115,8 +49,8 @@ in
 
         youtube-quic = {
           priority = 290;
-          hosts.include = youtubeHosts;
           parameters = [
+            "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
@@ -127,19 +61,19 @@ in
 
         youtube-tcp = {
           priority = 300;
-          hosts.include = youtubeHosts;
           parameters = [
+            "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts_up:ip_id=zero:repeats=6"
+            "--lua-desync=hostfakesplit:host=www.google.com:ip_autottl=-1,3-20:ip_id=zero:repeats=6"
           ];
         };
 
         steam-quic = {
           priority = 1400;
-          hosts.include = generalHosts;
           parameters = [
+            "--hostlist=/etc/zapret2/list/list-steam.txt"
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
@@ -150,8 +84,9 @@ in
 
         general = {
           priority = 1500;
-          hosts.include = generalHosts;
           parameters = [
+            "--hostlist=/etc/zapret2/list/list-cloudflare.txt"
+            "--hostlist=/etc/zapret2/list/list-steam.txt"
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
             "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
