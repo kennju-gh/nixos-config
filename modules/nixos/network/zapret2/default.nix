@@ -7,8 +7,6 @@
 let
   cfg = config.my.system.zapret2;
 
-  fakeDir = "${pkgs.zapret2}/share/zapret2/files/fake";
-
   generalHosts = [
     "cloudflare-ech.com"
     "encryptedsni.com"
@@ -57,6 +55,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    environment.etc = {
+      "zapret2/bin".source = ./configs/bin;
+    };
+
     services.zapret2 = {
       enable = true;
       package = pkgs.zapret2;
@@ -68,8 +70,8 @@ in
             "--filter-udp=19294-19344,50000-65535"
             "--filter-l7=discord,stun"
             "--payload=discord_ip_discovery,stun"
-            "--blob=discord_udp:@${fakeDir}/discord-ip-discovery-with-port.bin"
-            "--lua-desync=fake:blob=discord_udp:repeats=6"
+            "--blob=discord_udp:@/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin"
+            "--lua-desync=fake:blob=discord_udp:repeats=2"
           ];
         };
 
@@ -105,8 +107,8 @@ in
             "--filter-tcp=443,2053,2083,2087,2096,8443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--blob=tls_big:@${fakeDir}/tls_clienthello_iana_org_bigsize.bin"
-            "--lua-desync=fake:blob=tls_big:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -118,57 +120,31 @@ in
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
-            "--blob=quic_google:@${fakeDir}/quic_initial_www_google_com.bin"
-            "--blob=quic_ggc:@${fakeDir}/quic_initial_rr2---sn-gvnuxaxjvh-o8ge_googlevideo_com.bin"
-            "--lua-desync=fake:blob=quic_google:repeats=4"
-            "--lua-desync=fake:blob=quic_ggc:repeats=2"
-            "--lua-desync=udplen:increment=32:min=1200:max=1300"
+            "--blob=quic_google2:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
+            "--lua-desync=fake:blob=quic_google2:repeats=6"
           ];
         };
 
-        youtube-ui = {
+        youtube-tcp = {
           priority = 300;
-          hosts.include = [
-            "google.com"
-            "google.ru"
-            "googleapis.com"
-            "gstatic.com"
-            "googleusercontent.com"
-            "ggpht.com"
-            "youtube.com"
-            "youtu.be"
-            "ytimg.com"
-            "youtube-nocookie.com"
-            "youtubekids.com"
-          ];
+          hosts.include = youtubeHosts;
           parameters = [
             "--filter-tcp=443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
+            "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts_up:ip_id=zero:repeats=6"
           ];
         };
 
-        youtube-video = {
-          priority = 400;
-          hosts.include = [ "googlevideo.com" ];
-          parameters = [
-            "--filter-tcp=443"
-            "--filter-l7=tls"
-            "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1"
-          ];
-        };
-
-        general-quic = {
+        steam-quic = {
           priority = 1400;
           hosts.include = generalHosts;
           parameters = [
             "--filter-udp=443"
             "--filter-l7=quic"
             "--payload=quic_initial"
-            "--blob=quic_general:@${fakeDir}/quic_initial_www_google_com.bin"
-            "--lua-desync=fake:blob=quic_general:repeats=6"
+            "--blob=quic_steam:@/etc/zapret2/bin/quic_initial_steamcommunity_com.bin"
+            "--lua-desync=fake:blob=quic_steam:repeats=6"
           ];
         };
 
@@ -178,7 +154,7 @@ in
           parameters = [
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
-            "--lua-desync=fake:blob=tls_big:tcp_ts_up:tcp_seq=-10000:repeats=6"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts_up:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];
         };
@@ -186,7 +162,7 @@ in
 
       firewall = {
         interfaces = [ "enp6s0" ];
-        maxPackets = 64;
+        maxPackets = 9;
       };
     };
   };
