@@ -15,6 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
+      "zapret2/ipset".source = ./configs/ipset;
       "zapret2/list".source = ./configs/list;
     };
 
@@ -56,6 +57,18 @@ in
             "--payload=quic_initial"
             "--blob=quic_google2:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
             "--lua-desync=fake:blob=quic_google2:repeats=6"
+          ];
+        };
+
+        youtube-tcp-wssize = {
+          priority = 295;
+          parameters = [
+            "--ipset=/etc/zapret2/ipset/ipset-googlevideo-wssize.txt"
+            "--filter-tcp=443"
+            "--out-range=-s34228"
+            "--lua-desync=wssize:wsize=1:scale=6"
+            "--payload=tls_client_hello"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:seqovl_pattern=fake_default_tls"
           ];
         };
 
