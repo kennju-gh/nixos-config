@@ -23,14 +23,9 @@ in
       hostName = cfg.hostName;
       networkmanager = {
         enable = true;
-        dns = "systemd-resolved";
-        connectionConfig = {
-          "ipv4.ignore-auto-dns" = true;
-          "ipv6.method" = "disabled";
-        };
+        dns = "none";
       };
-
-      useDHCP = lib.mkDefault true;
+      enableIPv6 = false;
       firewall.checkReversePath = "loose";
     };
 
