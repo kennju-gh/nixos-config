@@ -35,7 +35,7 @@ in
         "--hostlist=/etc/zapret/list/list-google.txt"
         "--dpi-desync=fake"
         "--dpi-desync-repeats=6"
-        "--dpi-desync-fake-quic=/etc/zapret/bin/quic_initial_www_google_com.bin"
+        "--dpi-desync-fake-quic=/etc/zapret/bin/quic_initial_www_google_com_2.bin"
         "--new"
 
         # Google / YouTube (TCP 443)
