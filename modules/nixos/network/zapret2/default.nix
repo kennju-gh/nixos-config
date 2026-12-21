@@ -48,30 +48,6 @@ in
           ];
         };
 
-        youtube-quic = {
-          priority = 290;
-          parameters = [
-            "--filter-udp=443"
-            "--hostlist=/etc/zapret2/list/list-google.txt"
-            "--filter-l7=quic"
-            "--payload=quic_initial"
-            "--blob=quic_google2:@/etc/zapret2/bin/quic_initial_www_google_com_2.bin"
-            "--lua-desync=fake:blob=quic_google2:repeats=6"
-          ];
-        };
-
-        youtube-tcp-wssize = {
-          priority = 295;
-          parameters = [
-            "--ipset=/etc/zapret2/ipset/ipset-googlevideo-wssize.txt"
-            "--filter-tcp=443"
-            "--out-range=-s34228"
-            "--lua-desync=wssize:wsize=1:scale=6"
-            "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:seqovl_pattern=fake_default_tls"
-          ];
-        };
-
         youtube-tcp = {
           priority = 300;
           parameters = [
@@ -80,13 +56,13 @@ in
             "--out-range=-s34228"
             "--in-range=-s5556"
             "--payload=all"
-            "--lua-desync=circular:fails=3:time=60"
+            "--lua-desync=circular:fails=2:time=60"
             "--in-range=x"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=midsld:strategy=1"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:strategy=1:final"
             "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2"
-            "--lua-desync=hostfakesplit:ip_autottl=-1,3-20:repeats=1:strategy=3"
-            "--lua-desync=fakedsplit:pos=midsld:ip_autottl=-1,3-20:repeats=1:strategy=4:final"
+            "--lua-desync=fakedsplit:pos=midsld:tcp_md5:strategy=2:final"
+            "--lua-desync=fake:blob=fake_default_tls:ip_autottl=-1,3-20:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=3:final"
           ];
         };
 
