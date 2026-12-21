@@ -64,14 +64,16 @@ in
           parameters = [
             "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-tcp=443"
+            "--out-range=-s34228"
+            "--in-range=-s5556"
             "--payload=all"
-            "--lua-desync=circular:fails=1:retrans=1:time=60"
-            "--lua-desync=wssize_fixer:wsize=1:scale=6"
+            "--lua-desync=circular:fails=3:time=60"
+            "--in-range=x"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1:strategy=1"
+            "--lua-desync=multidisorder:pos=midsld:strategy=1"
             "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2"
-            "--lua-desync=fake:blob=fake_default_tls:ip_autottl=-1,3-20:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=3"
-            "--lua-desync=hostfakesplit:host=www.google.com:ip_id=zero:tcp_ts=-600000:repeats=4:strategy=4"
+            "--lua-desync=hostfakesplit:ip_autottl=-1,3-20:repeats=1:strategy=3"
+            "--lua-desync=fakedsplit:pos=midsld:ip_autottl=-1,3-20:repeats=1:strategy=4:final"
           ];
         };
 
