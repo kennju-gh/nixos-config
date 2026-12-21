@@ -24,6 +24,7 @@ in
       networkmanager = {
         enable = true;
         dns = lib.mkForce "none";
+        settings.main."systemd-resolved" = false;
       };
       enableIPv6 = false;
       firewall.checkReversePath = "loose";
