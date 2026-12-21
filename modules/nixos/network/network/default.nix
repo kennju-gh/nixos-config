@@ -24,6 +24,10 @@ in
       networkmanager = {
         enable = true;
         dns = "systemd-resolved";
+        connectionConfig = {
+          "ipv4.ignore-auto-dns" = true;
+          "ipv6.ignore-auto-dns" = true;
+        };
       };
       enableIPv6 = false;
 
