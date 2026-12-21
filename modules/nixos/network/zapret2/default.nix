@@ -15,7 +15,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
-      "zapret2/ipset".source = ./configs/ipset;
       "zapret2/list".source = ./configs/list;
     };
 
