@@ -26,10 +26,9 @@ in
         dns = "systemd-resolved";
         connectionConfig = {
           "ipv4.ignore-auto-dns" = true;
-          "ipv6.ignore-auto-dns" = true;
+          "ipv6.method" = "disabled";
         };
       };
-      enableIPv6 = false;
 
       useDHCP = lib.mkDefault true;
       firewall.checkReversePath = "loose";
