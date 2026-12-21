@@ -44,6 +44,7 @@
     ./network/network
     ./network/openssh
     ./network/tailscale
+    ./network/zapret
     ./network/zapret2
 
     # Security

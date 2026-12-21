@@ -268,7 +268,8 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # temporarily disabled
-    my.system.zapret2.enable = true;
+    my.system.zapret.enable = true;
+    my.system.zapret2.enable = false; # disabled
 
     # Security
     my.system.hyprlock.enable = true;
