@@ -23,7 +23,7 @@ in
       hostName = cfg.hostName;
       networkmanager = {
         enable = true;
-        dns = "none";
+        dns = lib.mkForce "none";
       };
       enableIPv6 = false;
       firewall.checkReversePath = "loose";
