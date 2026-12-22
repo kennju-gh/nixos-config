@@ -97,7 +97,6 @@
       # Gaming
       my.home.mangohud.enable = false; # disabled
       my.home.obs-studio.enable = false; # disabled
-      my.home.mesa-demos.enable = true;
       my.home.pince.enable = true;
       my.home.qbittorrent.enable = true;
 
