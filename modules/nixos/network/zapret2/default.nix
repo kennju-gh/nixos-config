@@ -50,6 +50,7 @@ in
         youtube-tcp = {
           priority = 300;
           parameters = [
+            "--lua-init=fake_default_tls=tls_mod(fake_default_tls,'rnd')"
             "--hostlist=/etc/zapret2/list/list-google.txt"
             "--filter-tcp=443"
             "--out-range=-s34228"
@@ -58,10 +59,12 @@ in
             "--lua-desync=circular:fails=2:time=60"
             "--in-range=x"
             "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:strategy=1:final"
-            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2"
-            "--lua-desync=fakedsplit:pos=midsld:tcp_md5:strategy=2:final"
-            "--lua-desync=fake:blob=fake_default_tls:ip_autottl=-1,3-20:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=3:final"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:seqovl_pattern=fake_default_tls:strategy=1:final"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2:final"
+            "--lua-desync=hostfakesplit:disorder_after:nofake1:midhost=midsld:ip_ttl=2:repeats=1:strategy=3"
+            "--payload=empty"
+            "--out-range=s1<d1"
+            "--lua-desync=pktmod:ip_ttl=1:strategy=3:final"
           ];
         };
 

@@ -69,8 +69,8 @@
         sunrise = "07:00";
         sunset = "20:00";
         dayTemp = 6500;
-        nightTemp = 4200;
-        duration = 60;
+        nightTemp = 4000;
+        duration = 10;
       };
 
       # Device
@@ -268,8 +268,8 @@
       passwordAuthentication = false;
     };
     my.system.tailscale.enable = false; # temporarily disabled
-    my.system.zapret.enable = true;
-    my.system.zapret2.enable = false; # disabled
+    my.system.zapret.enable = false; # disabled
+    my.system.zapret2.enable = true; # temporarily enabled
 
     # Security
     my.system.hyprlock.enable = true;
