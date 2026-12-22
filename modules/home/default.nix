@@ -91,6 +91,9 @@
     ./security/gpg
     ./security/keepassxc
 
+    # Service
+    ./service/usque
+
     # Shell
     ./shell/direnv
     ./shell/fzf

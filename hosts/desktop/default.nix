@@ -132,6 +132,12 @@
       my.home.gpg.enable = true;
       my.home.keepassxc.enable = true;
 
+      # Service
+      my.home.usque = {
+        enable = true;
+        bindAddress = "127.17.0.3";
+        port = 1444;
+      };
       # Shell
       my.home.direnv.enable = true;
       my.home.fzf.enable = true;
