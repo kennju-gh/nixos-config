@@ -55,6 +55,8 @@ in
       pkgs.usbutils
       pkgs.nvme-cli
       pkgs.ddcutil
+      pkgs.mesa-demos
+      pkgs.vulkan-tools
       pkgs.nftables
       pkgs.e2fsprogs
       pkgs.tldr

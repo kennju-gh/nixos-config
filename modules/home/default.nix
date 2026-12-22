@@ -62,7 +62,6 @@
 
     # Gaming
     ./gaming/mangohud
-    ./gaming/mesa-demos
     ./gaming/obs-studio
     ./gaming/pince
     ./gaming/qbittorrent
