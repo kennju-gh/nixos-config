@@ -53,28 +53,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.usque ];
+    home.packages = [
+      pkgs.usque
+    ];
 
     systemd.user.services.usque = {
       Unit = {
         Description = "Usque Cloudflare WARP MASQUE SOCKS5 Proxy";
         StartLimitIntervalSec = 0;
       };
-
       Service = {
         Type = "simple";
         Environment = [ "GOMEMLIMIT=512MiB" ];
-
         ExecStartPre = "${initScript}";
         ExecStart = "${pkgs.usque}/bin/usque ${cfg.mode} -c ${configFile} -b ${cfg.bindAddress} -p ${toString cfg.port}${endpointArg}";
-
         Restart = "on-failure";
         RestartSec = "5s";
       };
-
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
+      Install.WantedBy = [ "default.target" ];
     };
   };
 }
