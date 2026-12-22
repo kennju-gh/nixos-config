@@ -45,7 +45,6 @@ in
 
       Service = {
         Type = "simple";
-        WorkingDirectory = configDir;
         Environment = [ "GOMEMLIMIT=512MiB" ];
 
         ExecStartPre = "${initScript}";
