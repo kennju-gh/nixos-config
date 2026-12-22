@@ -135,9 +135,12 @@
       # Service
       my.home.usque = {
         enable = true;
+        mode = "l4-socks";
         bindAddress = "127.17.0.3";
         port = 1444;
+        endpoint = null;
       };
+
       # Shell
       my.home.direnv.enable = true;
       my.home.fzf.enable = true;
