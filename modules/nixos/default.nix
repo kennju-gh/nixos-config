@@ -45,6 +45,7 @@
     ./network/openssh
     ./network/tailscale
     ./network/zapret
+    ./network/zapret-discord-youtube
     ./network/zapret2
 
     # Security

@@ -13,6 +13,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = !config.my.system.zapret.enable && !config.my.system.zapret-discord-youtube.enable;
+        message = "Only one zapret module (zapret, zapret2, or zapret-discord-youtube) can be enabled at a time.";
+      }
+    ];
+
     environment.etc = {
       "zapret2/bin".source = ./configs/bin;
       "zapret2/list".source = ./configs/list;

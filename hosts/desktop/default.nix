@@ -269,7 +269,8 @@
     };
     my.system.tailscale.enable = false; # temporarily disabled
     my.system.zapret.enable = false; # disabled
-    my.system.zapret2.enable = true;
+    my.system.zapret-discord-youtube.enable = true;
+    my.system.zapret2.enable = false; # disabled
 
     # Security
     my.system.hyprlock.enable = true;
