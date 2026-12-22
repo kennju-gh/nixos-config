@@ -30,19 +30,6 @@ in
       package = pkgs.zapret2;
 
       profiles = {
-        youtube-tcp = {
-          priority = 50;
-          parameters = [
-            "--hostlist=/etc/zapret2/list/list-google.txt"
-            "--filter-tcp=443"
-            "--filter-l7=tls"
-            "--payload=tls_client_hello"
-            "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
-            "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6"
-            "--lua-desync=multidisorder:pos=1,midsld"
-          ];
-        };
-
         discord-voice = {
           priority = 100;
           parameters = [
