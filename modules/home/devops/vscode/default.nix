@@ -20,7 +20,7 @@ in
       profiles.default = {
         extensions =
           (with pkgs.vscode-extensions; [
-            eamodio.gitlens
+            mhutchie.git-graph
             golang.go
             hashicorp.terraform
             jnoortheen.nix-ide
@@ -34,8 +34,8 @@ in
             ms-vscode.makefile-tools
             redhat.ansible
             redhat.vscode-yaml
-            # rust-lang.rust-analyzer
-            saoudrizwan.claude-dev
+            rust-lang.rust-analyzer
+            # saoudrizwan.claude-dev
             timonwong.shellcheck
             skellock.just
             ms-vscode-remote.remote-ssh
@@ -59,6 +59,7 @@ in
           "git.ignoreRebaseWarning" = true;
           "git.useIntegratedAskPass" = false;
           "git.postCommitCommand" = "none";
+          "git.blame.editorDecoration.enabled" = true;
           "files.trimTrailingWhitespace" = true;
           "files.insertFinalNewline" = true;
           "editor.formatOnSave" = true;
@@ -100,12 +101,12 @@ in
               "shadow" = true;
             };
           };
-          # "rust-analyzer.check.command" = "clippy";
-          # "rust-analyzer.cargo.features" = "all";
-          # "[rust]" = {
-          #   "editor.formatOnSave" = true;
-          #   "editor.defaultFormatter" = "rust-lang.rust-analyzer";
-          # };
+          "rust-analyzer.check.command" = "clippy";
+          "rust-analyzer.cargo.features" = "all";
+          "[rust]" = {
+            "editor.formatOnSave" = true;
+            "editor.defaultFormatter" = "rust-lang.rust-analyzer";
+          };
         };
       };
     };
