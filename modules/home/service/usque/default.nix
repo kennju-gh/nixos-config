@@ -13,7 +13,7 @@ let
     set -euo pipefail
     mkdir -p "${configDir}"
     if [ ! -s "${configFile}" ]; then
-      printf "y\n" | ${pkgs.usque}/bin/usque register -c "${configFile}"
+      ${pkgs.usque}/bin/usque register --accept-tos -c "${configFile}"
     fi
   '';
 in
