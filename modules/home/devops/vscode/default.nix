@@ -18,6 +18,9 @@ in
       package = pkgs.vscode;
 
       profiles.default = {
+        enableUpdateCheck = false;
+        enableExtensionUpdateCheck = false;
+
         extensions =
           (with pkgs.vscode-extensions; [
             mhutchie.git-graph
