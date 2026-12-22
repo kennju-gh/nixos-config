@@ -265,22 +265,22 @@
     my.system.openssh = {
       enable = true;
       port = 62419;
-      passwordAuthentication = false;
+      passwordAuthentication = false; # disabled
     };
     my.system.tailscale.enable = false; # temporarily disabled
     my.system.zapret.enable = false; # disabled
-    my.system.zapret2.enable = true; # temporarily enabled
+    my.system.zapret2.enable = true;
 
     # Security
     my.system.hyprlock.enable = true;
     my.system.sops.enable = true;
 
     # Service
+    my.system.tg-ws-proxy.enable = true;
     my.system.polkit-gnome.enable = true;
     my.system.restic.enable = true;
     my.system.sunshine.enable = false; # temporarily disabled
     my.system.sunshine-stream.enable = false; # temporarily disabled
-    my.system.tg-ws-proxy.enable = true;
 
     # User
     my.system.user = {

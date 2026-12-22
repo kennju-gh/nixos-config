@@ -23,6 +23,28 @@ in
       package = pkgs.zapret2;
 
       profiles = {
+        youtube-tcp = {
+          priority = 50;
+          parameters = [
+            "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-lib.lua"
+            "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-antidpi.lua"
+            "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
+            "--hostlist=/etc/zapret2/list/list-google.txt"
+            "--filter-tcp=443"
+            "--out-range=-d5"
+            "--in-range=-s5"
+            "--payload=all"
+            "--lua-desync=circular:fails=1:time=30"
+            "--payload=tls_client_hello"
+            "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=1:final"
+            "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1:strategy=2:final"
+            "--lua-desync=multidisorder:pos=1,sniext+1,host+1,midsld-2,midsld,midsld+2,endhost-1:strategy=3:final"
+            "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6:strategy=4"
+            "--lua-desync=multidisorder:pos=1,midsld:strategy=4:final"
+          ];
+        };
+
         discord-voice = {
           priority = 100;
           parameters = [
@@ -40,7 +62,6 @@ in
             "--filter-tcp=443,2053,2083,2087,2096,8443"
             "--filter-l7=tls"
             "--payload=tls_client_hello"
-            "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
             "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
           ];

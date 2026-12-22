@@ -253,18 +253,18 @@
     };
     my.system.tailscale.enable = false; # disabled
     my.system.zapret.enable = false; # disabled
-    my.system.zapret2.enable = false; # disabled
+    my.system.zapret2.enable = true;
 
     # Security
     my.system.hyprlock.enable = true;
     my.system.sops.enable = true;
 
     # Service
+    my.system.tg-ws-proxy.enable = true;
     my.system.polkit-gnome.enable = true;
     my.system.restic.enable = false; # disabled
     my.system.sunshine.enable = false; # disabled
     my.system.sunshine-stream.enable = false; # disabled
-    my.system.tg-ws-proxy.enable = true;
 
     # User
     my.system.user = {

@@ -52,11 +52,11 @@
     ./security/sops
 
     # Service
+    ./service/docker-container/tg-ws-proxy
     ./service/polkit-gnome
     ./service/restic
     ./service/sunshine
     ./service/sunshine-stream
-    ./service/tg-ws-proxy
 
     # User
     ./user
