@@ -23,24 +23,6 @@ in
       package = pkgs.zapret2;
 
       profiles = {
-        youtube-tcp = {
-          priority = 50;
-          parameters = [
-            "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
-            "--hostlist=/etc/zapret2/list/list-google.txt"
-            "--filter-tcp=443"
-            "--out-range=-s34228"
-            "--in-range=-s5556"
-            "--payload=all"
-            "--lua-desync=circular:fails=1:time=60"
-            "--in-range=x"
-            "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:strategy=1:final"
-            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2:final"
-            "--lua-desync=fakedsplit:pos=midsld:ip_ttl=5:repeats=1:strategy=3:final"
-          ];
-        };
-
         discord-voice = {
           priority = 100;
           parameters = [
@@ -80,6 +62,7 @@ in
           priority = 1500;
           parameters = [
             "--hostlist=/etc/zapret2/list/list-cloudflare.txt"
+            "--hostlist=/etc/zapret2/list/list-twitch.txt"
             "--hostlist=/etc/zapret2/list/list-steam.txt"
             "--filter-tcp=80,443"
             "--filter-l7=http,tls"
