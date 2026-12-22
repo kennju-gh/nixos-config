@@ -23,10 +23,27 @@ in
       package = pkgs.zapret2;
 
       profiles = {
-        discord-voice = {
+        youtube-tcp = {
           priority = 50;
           parameters = [
             "--lua-init=@${pkgs.zapret2}/share/zapret2/lua/zapret-auto.lua"
+            "--hostlist=/etc/zapret2/list/list-google.txt"
+            "--filter-tcp=443"
+            "--out-range=-s34228"
+            "--in-range=-s5556"
+            "--payload=all"
+            "--lua-desync=circular:fails=1:time=60"
+            "--in-range=x"
+            "--payload=tls_client_hello"
+            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:strategy=1:final"
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2:final"
+            "--lua-desync=fakedsplit:pos=midsld:ip_ttl=5:repeats=1:strategy=3:final"
+          ];
+        };
+
+        discord-voice = {
+          priority = 100;
+          parameters = [
             "--filter-udp=19294-19344,50000-65535"
             "--out-range=-n3"
             "--blob=discord_udp:@/etc/zapret2/bin/ACTIVE_DISCORD_UDP.bin"
@@ -44,27 +61,6 @@ in
             "--blob=tls_max_ru:@/etc/zapret2/bin/tls_clienthello_max_ru.bin"
             "--lua-desync=fake:blob=tls_max_ru:tcp_ts=-600000:tcp_seq=-10000:repeats=6"
             "--lua-desync=multidisorder:pos=1,midsld"
-          ];
-        };
-
-        youtube-tcp = {
-          priority = 300;
-          parameters = [
-            "--lua-init=fake_default_tls=tls_mod(fake_default_tls,'rnd')"
-            "--hostlist=/etc/zapret2/list/list-google.txt"
-            "--filter-tcp=443"
-            "--out-range=-s34228"
-            "--in-range=-s5556"
-            "--payload=all"
-            "--lua-desync=circular:fails=2:time=60"
-            "--in-range=x"
-            "--payload=tls_client_hello"
-            "--lua-desync=multidisorder:pos=2,midsld:seqovl=1:seqovl_pattern=fake_default_tls:strategy=1:final"
-            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tls_mod=rnd,dupsid,padencap:repeats=1:strategy=2:final"
-            "--lua-desync=hostfakesplit:disorder_after:nofake1:midhost=midsld:ip_ttl=2:repeats=1:strategy=3"
-            "--payload=empty"
-            "--out-range=s1<d1"
-            "--lua-desync=pktmod:ip_ttl=1:strategy=3:final"
           ];
         };
 
