@@ -48,7 +48,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`user/`**: User account definition and Home Manager integration.
 
 ### Home Manager Modules (`modules/home/`)
-*   **`backup/`**: Backup and sync utilities (`rsync`).
+*   **`backup/`**: Backup and sync utilities (`rsync`, `rsync-backup`).
 *   **`browser/`**: Web browsers (`firefox`).
 *   **`cli/`**: Command-line tools (`btop`, `calcurse`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
 *   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
