@@ -3,6 +3,7 @@
   imports = [
     # Backup
     ./backup/rsync
+    ./backup/rsync-backup
 
     # Browser
     ./browser/firefox

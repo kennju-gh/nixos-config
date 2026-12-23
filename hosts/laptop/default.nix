@@ -19,6 +19,11 @@
 
       # Backup
       my.home.rsync.enable = false; # temporarily disabled
+      my.home.rsync-backup = {
+        enable = false; # temporarily disabled
+        diskLabel = "ARCHIVE";
+        destSubdir = "Backup";
+      };
 
       # Browser
       my.home.firefox.enable = true;

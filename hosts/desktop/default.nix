@@ -18,7 +18,12 @@
     home-manager.users.${username} = {
 
       # Backup
-      my.home.rsync.enable = false; # temporarily disabled
+      my.home.rsync.enable = true;
+      my.home.rsync-backup = {
+        enable = true;
+        diskLabel = "ARCHIVE";
+        destSubdir = "Backup";
+      };
 
       # Browser
       my.home.firefox.enable = true;
