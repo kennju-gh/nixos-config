@@ -14,6 +14,7 @@ let
       pkgs.udisks2
       pkgs.util-linux
       pkgs.coreutils
+      pkgs.gawk
     ];
     text = ''
       set -euo pipefail
@@ -30,13 +31,15 @@ let
         fi
       done
 
-      DEVICES=$(blkid -t LABEL="$LABEL" -o device 2>/dev/null || true)
-      DEVICE_COUNT=$(printf '%s\n' "$DEVICES" | grep -c . || true)
+      DEVICES=$(lsblk -lnpo NAME,LABEL | awk -v label="$LABEL" '$2 == label {print $1}')
 
-      if [ "$DEVICE_COUNT" -eq 0 ]; then
+      if [ -z "$DEVICES" ]; then
         echo "Error: Block device with label '$LABEL' not found." >&2
         exit 1
-      elif [ "$DEVICE_COUNT" -gt 1 ]; then
+      fi
+
+      DEVICE_COUNT=$(printf '%s\n' "$DEVICES" | wc -l)
+      if [ "$DEVICE_COUNT" -gt 1 ]; then
         echo "Error: Multiple devices found with label '$LABEL':" >&2
         echo "$DEVICES" >&2
         exit 1
