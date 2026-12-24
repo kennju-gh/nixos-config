@@ -1,4 +1,5 @@
 {
+  username,
   inputs,
   config,
   lib,
@@ -15,11 +16,6 @@ in
   options.my.system.jovian = {
     enable = lib.mkEnableOption "jovian";
 
-    user = lib.mkOption {
-      type = lib.types.str;
-      description = "User for Jovian Steam session";
-    };
-
     desktopSession = lib.mkOption {
       type = lib.types.str;
       default = "niri";
@@ -28,12 +24,39 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.desktopSession != "";
+        message = "my.system.jovian.desktopSession must not be empty";
+      }
+      {
+        assertion = !config.my.system.getty.enable;
+        message = "jovian requires my.system.getty.enable = false";
+      }
+      {
+        assertion = !config.my.system.uwsm.enable;
+        message = "jovian requires my.system.uwsm.enable = false";
+      }
+      {
+        assertion = config.my.system.niri.enable;
+        message = "jovian requires my.system.niri.enable = true";
+      }
+      {
+        assertion = config.my.system.swap.enable;
+        message = "jovian requires my.system.swap.enable = true";
+      }
+      {
+        assertion = config.my.system.oomd.enable;
+        message = "jovian requires my.system.oomd.enable = true";
+      }
+    ];
+
     jovian = {
       hardware.has.amd.gpu = true;
       steam = {
         enable = true;
         autoStart = true;
-        user = cfg.user;
+        user = username;
         desktopSession = cfg.desktopSession;
       };
       steamos = {

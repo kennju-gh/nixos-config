@@ -212,7 +212,6 @@
     my.system.getty.enable = false; # disabled
     my.system.jovian = {
       enable = true;
-      user = username;
       desktopSession = "niri";
     };
     my.system.niri.enable = true;
