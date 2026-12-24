@@ -199,12 +199,6 @@
         "video=HDMI-A-1:2560x1440@120"
         "video=DP-2:1920x1080@60"
       ];
-      initrdModules = [ "amdgpu" ];
-      modules = [
-        "msr"
-        "ntsync"
-        "coretemp"
-      ];
     };
     my.system.locale = {
       enable = true;
@@ -246,6 +240,7 @@
     };
     my.system.gpu = {
       enable = true;
+      vendor = "amd";
       overdrive = true;
     };
     my.system.logind.enable = false; # disabled

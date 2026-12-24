@@ -183,12 +183,6 @@
     my.system.kernel = {
       enable = true;
       packages = pkgs.linuxPackages_latest;
-      initrdModules = [ "amdgpu" ];
-      modules = [
-        "msr"
-        "ntsync"
-        "k10temp"
-      ];
     };
     my.system.locale = {
       enable = true;
@@ -229,6 +223,7 @@
     };
     my.system.gpu = {
       enable = true;
+      vendor = "amd";
       overdrive = true;
     };
     my.system.logind.enable = false; # disabled

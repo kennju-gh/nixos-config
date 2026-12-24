@@ -14,11 +14,13 @@ in
     packages = lib.mkOption {
       type = lib.types.raw;
       default = pkgs.linuxPackages_latest;
+      description = "Kernel package set";
     };
 
     params = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
+      description = "Additional kernel boot parameters";
     };
 
     modules = lib.mkOption {
@@ -27,11 +29,13 @@ in
         "msr"
         "ntsync"
       ];
+      description = "Kernel modules to load during boot";
     };
 
     initrdModules = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
+      description = "Kernel modules to load in initrd";
     };
   };
 

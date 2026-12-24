@@ -11,6 +11,15 @@ in
   options.my.system.gpu = {
     enable = lib.mkEnableOption "gpu";
 
+    vendor = lib.mkOption {
+      type = lib.types.enum [
+        "intel"
+        "amd"
+      ];
+      example = "amd";
+      description = "GPU vendor for early KMS initrd modules";
+    };
+
     overdrive = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -19,6 +28,16 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = !cfg.overdrive || cfg.vendor == "amd";
+        message = ''overdrive requires my.system.gpu.vendor = "amd"'';
+      }
+    ];
+
+    boot.initrd.kernelModules =
+      lib.optional (cfg.vendor == "amd") "amdgpu" ++ lib.optional (cfg.vendor == "intel") "i915";
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -26,7 +45,7 @@ in
 
     hardware.enableRedistributableFirmware = true;
 
-    hardware.amdgpu.overdrive.enable = lib.mkIf cfg.overdrive true;
+    hardware.amdgpu.overdrive.enable = cfg.overdrive;
 
     environment.systemPackages = lib.mkIf cfg.overdrive [
       pkgs.lact
