@@ -49,10 +49,14 @@ in
         assertion = config.my.system.oomd.enable;
         message = "jovian requires my.system.oomd.enable = true";
       }
+      {
+        assertion = config.my.system.gpu.enable && config.my.system.gpu.vendor == "amd";
+        message = ''jovian requires my.system.gpu.enable = true and vendor = "amd"'';
+      }
     ];
 
     jovian = {
-      hardware.has.amd.gpu = true;
+      hardware.has.amd.gpu = config.my.system.gpu.enable && config.my.system.gpu.vendor == "amd";
       steam = {
         enable = true;
         autoStart = true;
