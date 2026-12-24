@@ -1,7 +1,7 @@
 {
-  inputs,
   username,
   hostName,
+  inputs,
   config,
   lib,
   pkgs,
@@ -32,12 +32,19 @@ in
 
     stateVersion = lib.mkOption {
       type = lib.types.str;
-      default = "26.05";
+      example = "26.05";
       description = "Home Manager state version set at initial installation";
     };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.stateVersion != "";
+        message = "my.system.user.stateVersion must not be empty";
+      }
+    ];
+
     users.users.${username} = {
       isNormalUser = true;
       shell = pkgs.zsh;

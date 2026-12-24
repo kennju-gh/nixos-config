@@ -214,7 +214,7 @@
     };
     my.system.nix = {
       enable = true;
-      stateVersion = "26.05";
+      stateVersion = "26.05"; # set to current release at initial install
     };
     my.system.oomd.enable = true;
     my.system.package.enable = true;
@@ -310,7 +310,7 @@
         "realtime"
         "video"
       ];
-      stateVersion = "26.05";
+      stateVersion = "26.05"; # set to current release at initial install
     };
   };
 }

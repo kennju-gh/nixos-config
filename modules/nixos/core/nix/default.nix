@@ -8,7 +8,6 @@
 }:
 let
   cfg = config.my.system.nix;
-
 in
 {
   options.my.system.nix = {
@@ -16,12 +15,19 @@ in
 
     stateVersion = lib.mkOption {
       type = lib.types.str;
-      default = "26.05";
+      example = "26.05";
       description = "NixOS state version set at initial installation";
     };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.stateVersion != "";
+        message = "my.system.nix.stateVersion must not be empty";
+      }
+    ];
+
     nix = {
       settings = {
         allowed-users = [
@@ -73,13 +79,13 @@ in
 
       gc = {
         automatic = !config.programs.nh.clean.enable;
-        dates = "Sun 03:00";
+        dates = "Sun 15:00";
         options = "--delete-older-than 14d";
       };
 
       optimise = {
         automatic = true;
-        dates = [ "03:00" ];
+        dates = [ "Sun 16:00" ];
       };
     };
 
@@ -87,9 +93,15 @@ in
       enable = true;
       clean = {
         enable = true;
+        dates = "Sun 15:00";
         extraArgs = "--keep 3";
       };
       flake = toString inputs.self;
+    };
+
+    systemd.timers = {
+      nh-clean.timerConfig.RandomizedDelaySec = "15m";
+      nix-optimise.timerConfig.RandomizedDelaySec = "15m";
     };
 
     programs.nix-ld.enable = true;
