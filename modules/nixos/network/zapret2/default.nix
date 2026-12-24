@@ -16,7 +16,7 @@ in
     assertions = [
       {
         assertion = !config.my.system.zapret.enable && !config.my.system.zapret-discord-youtube.enable;
-        message = "Only one zapret module (zapret, zapret2, or zapret-discord-youtube) can be enabled at a time.";
+        message = "zapret, zapret2, and zapret-discord-youtube are mutually exclusive";
       }
     ];
 

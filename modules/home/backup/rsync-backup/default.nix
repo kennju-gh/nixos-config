@@ -119,19 +119,19 @@ in
     assertions = [
       {
         assertion = cfg.diskLabel != "";
-        message = "my.home.rsync-backup.diskLabel must not be empty.";
+        message = "my.home.rsync-backup.diskLabel must not be empty";
       }
       {
         assertion = cfg.destSubdir != "";
-        message = "my.home.rsync-backup.destSubdir must not be empty.";
+        message = "my.home.rsync-backup.destSubdir must not be empty";
       }
       {
         assertion = config.my.home.obsidian.enable;
-        message = "my.home.rsync-backup requires my.home.obsidian to be enabled.";
+        message = "rsync-backup requires my.home.obsidian.enable = true";
       }
       {
         assertion = config.my.home.keepassxc.enable;
-        message = "my.home.rsync-backup requires my.home.keepassxc to be enabled.";
+        message = "rsync-backup requires my.home.keepassxc.enable = true";
       }
     ];
 

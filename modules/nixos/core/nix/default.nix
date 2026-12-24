@@ -1,7 +1,7 @@
 {
   username,
-  config,
   inputs,
+  config,
   lib,
   pkgs,
   ...

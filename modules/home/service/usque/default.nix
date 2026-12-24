@@ -29,7 +29,7 @@ in
         "socks"
       ];
       default = "l4-socks";
-      description = "SOCKS proxy mode (l4-socks is faster for TCP-only browser traffic)";
+      description = "SOCKS proxy mode";
     };
 
     bindAddress = lib.mkOption {
@@ -48,7 +48,7 @@ in
       type = lib.types.nullOr lib.types.str;
       default = null;
       example = "162.159.192.1:2408";
-      description = "Optional custom Cloudflare WARP endpoint IP:port";
+      description = "Optional custom Cloudflare WARP endpoint (IP:port)";
     };
   };
 
