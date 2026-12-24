@@ -5,11 +5,6 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # nixos-hardware = {
-    #   url = "github:NixOS/nixos-hardware/master";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
