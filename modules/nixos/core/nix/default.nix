@@ -100,8 +100,7 @@ in
     };
 
     systemd.timers = {
-      nh-clean.timerConfig.RandomizedDelaySec = "15m";
-      nix-optimise.timerConfig.RandomizedDelaySec = "15m";
+      nh-clean.timerConfig.RandomizedDelaySec = "1800";
     };
 
     programs.nix-ld.enable = true;
