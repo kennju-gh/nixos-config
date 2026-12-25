@@ -46,26 +46,26 @@ in
 
         # Dev (Neovim)
         (lib.mkIf cfg.dev {
-          "text/plain" = [ "nvim.desktop" ];
-          "text/markdown" = [ "nvim.desktop" ];
-          "text/csv" = [ "nvim.desktop" ];
-          "text/x-shellscript" = [ "nvim.desktop" ];
-          "text/x-python" = [ "nvim.desktop" ];
-          "text/x-go" = [ "nvim.desktop" ];
-          "text/css" = [ "nvim.desktop" ];
-          "text/javascript" = [ "nvim.desktop" ];
-          "text/x-c" = [ "nvim.desktop" ];
-          "text/x-c++" = [ "nvim.desktop" ];
-          "text/x-java" = [ "nvim.desktop" ];
-          "text/x-rust" = [ "nvim.desktop" ];
-          "text/x-php" = [ "nvim.desktop" ];
-          "text/x-yaml" = [ "nvim.desktop" ];
-          "text/x-toml" = [ "nvim.desktop" ];
-          "text/x-xml" = [ "nvim.desktop" ];
-          "application/json" = [ "nvim.desktop" ];
-          "text/x-dockerfile" = [ "nvim.desktop" ];
-          "text/x-nix" = [ "nvim.desktop" ];
-          "text/x-terraform" = [ "nvim.desktop" ];
+          "text/plain" = [ "org.neovim.nvim.desktop" ];
+          "text/markdown" = [ "org.neovim.nvim.desktop" ];
+          "text/csv" = [ "org.neovim.nvim.desktop" ];
+          "text/x-shellscript" = [ "org.neovim.nvim.desktop" ];
+          "text/x-python" = [ "org.neovim.nvim.desktop" ];
+          "text/x-go" = [ "org.neovim.nvim.desktop" ];
+          "text/css" = [ "org.neovim.nvim.desktop" ];
+          "text/javascript" = [ "org.neovim.nvim.desktop" ];
+          "text/x-c" = [ "org.neovim.nvim.desktop" ];
+          "text/x-c++" = [ "org.neovim.nvim.desktop" ];
+          "text/x-java" = [ "org.neovim.nvim.desktop" ];
+          "text/x-rust" = [ "org.neovim.nvim.desktop" ];
+          "text/x-php" = [ "org.neovim.nvim.desktop" ];
+          "text/x-yaml" = [ "org.neovim.nvim.desktop" ];
+          "text/x-toml" = [ "org.neovim.nvim.desktop" ];
+          "text/x-xml" = [ "org.neovim.nvim.desktop" ];
+          "application/json" = [ "org.neovim.nvim.desktop" ];
+          "text/x-dockerfile" = [ "org.neovim.nvim.desktop" ];
+          "text/x-nix" = [ "org.neovim.nvim.desktop" ];
+          "text/x-terraform" = [ "org.neovim.nvim.desktop" ];
         })
 
         # File Manager
