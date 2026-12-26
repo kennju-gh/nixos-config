@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   ...
 }:
@@ -20,6 +21,41 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = !cfg.book || config.my.home.foliate.enable;
+        message = "my.home.xdg-mime.book requires my.home.foliate.enable = true";
+      }
+      {
+        assertion = !cfg.browser || config.my.home.firefox.enable;
+        message = "my.home.xdg-mime.browser requires my.home.firefox.enable = true";
+      }
+      {
+        assertion = !cfg.dev || config.my.home.neovim.enable;
+        message = "my.home.xdg-mime.dev requires my.home.neovim.enable = true";
+      }
+      {
+        assertion = !cfg.file-manager || osConfig.my.system.nautilus.enable;
+        message = "my.home.xdg-mime.file-manager requires my.system.nautilus.enable = true";
+      }
+      {
+        assertion = !cfg.media || (config.my.home.imv.enable && config.my.home.mpv.enable);
+        message = "my.home.xdg-mime.media requires my.home.imv.enable = true and my.home.mpv.enable = true";
+      }
+      {
+        assertion = !cfg.office || config.my.home.libreoffice-qt.enable;
+        message = "my.home.xdg-mime.office requires my.home.libreoffice-qt.enable = true";
+      }
+      {
+        assertion = !cfg.pdf || config.my.home.zathura.enable;
+        message = "my.home.xdg-mime.pdf requires my.home.zathura.enable = true";
+      }
+      {
+        assertion = !cfg.wine || osConfig.my.system.wine.enable;
+        message = "my.home.xdg-mime.wine requires my.system.wine.enable = true";
+      }
+    ];
+
     xdg.mimeApps = {
       enable = true;
 
