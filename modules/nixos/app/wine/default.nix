@@ -19,13 +19,13 @@ in
       pkgs.winetricks
     ];
 
-    environment.sessionVariables = {
-      WINEPREFIX = "/.wine/default";
-    };
-
     systemd.tmpfiles.rules = [
       "d /.wine 0770 ${username} users - -"
       "h /.wine - - - - +C"
     ];
+
+    environment.sessionVariables = {
+      WINEPREFIX = "/.wine/default";
+    };
   };
 }
