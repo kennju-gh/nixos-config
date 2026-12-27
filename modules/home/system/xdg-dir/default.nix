@@ -21,6 +21,7 @@ in
       download = "$HOME/Download";
       music = "$HOME/Music";
       pictures = "$HOME/Picture";
+      projects = "$HOME/Project";
       publicShare = "$HOME/Public";
       templates = "$HOME/Template";
       videos = "$HOME/Video";
