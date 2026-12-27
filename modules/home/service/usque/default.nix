@@ -15,20 +15,32 @@ let
     if [ ! -s "${configFile}" ]; then
       ${pkgs.usque}/bin/usque register --accept-tos -c "${configFile}"
     fi
+    ${lib.optionalString (cfg.endpointHost != null) ''
+      ${pkgs.jq}/bin/jq --arg ip ${lib.escapeShellArg cfg.endpointHost} \
+        '.endpoint_v4 = $ip | .endpoint_h2_v4 = $ip' "${configFile}" > "${configFile}.tmp"
+      mv "${configFile}.tmp" "${configFile}"
+    ''}
   '';
 
-  endpointArg = lib.optionalString (cfg.endpoint != null) " -e ${lib.escapeShellArg cfg.endpoint}";
+  extraArgs = lib.concatStringsSep " " (
+    [ "--local-dns=${lib.boolToString cfg.localDns}" ]
+    ++ lib.optional cfg.insecure "--insecure"
+    ++ lib.optional (cfg.mode == "socks" && cfg.http2) "--http2"
+    ++ lib.optional (
+      cfg.mode == "socks" && cfg.sniAddress != null
+    ) "-s ${lib.escapeShellArg cfg.sniAddress}"
+  );
 in
 {
   options.my.home.usque = {
-    enable = lib.mkEnableOption "usque Cloudflare WARP MASQUE SOCKS5 proxy";
+    enable = lib.mkEnableOption "usque";
 
     mode = lib.mkOption {
       type = lib.types.enum [
         "l4-socks"
         "socks"
       ];
-      default = "l4-socks";
+      default = "socks";
       description = "SOCKS proxy mode";
     };
 
@@ -44,15 +56,66 @@ in
       description = "Local port to bind the SOCKS5 proxy";
     };
 
-    endpoint = lib.mkOption {
+    endpointHost = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
-      example = "162.159.192.1:2408";
-      description = "Optional custom Cloudflare WARP endpoint (IP:port)";
+      example = "162.159.198.2";
+      description = "Optional custom Cloudflare WARP endpoint IPv4 address";
+    };
+
+    connectPort = lib.mkOption {
+      type = lib.types.port;
+      default = 443;
+      example = 2408;
+      description = "Remote port for MASQUE connection";
+    };
+
+    http2 = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Use HTTP/2 over TCP+TLS instead of HTTP/3 over QUIC in socks mode";
+    };
+
+    insecure = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Disable endpoint certificate pinning";
+    };
+
+    sniAddress = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "cloudflare.com";
+      description = "Optional custom SNI address for MASQUE connection in socks mode";
+    };
+
+    localDns = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Resolve target names locally instead of inside the tunnel";
     };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.bindAddress != "";
+        message = "my.home.usque.bindAddress must not be empty";
+      }
+      {
+        assertion = cfg.endpointHost == null || cfg.endpointHost != "";
+        message = "my.home.usque.endpointHost must not be empty when set";
+      }
+      {
+        assertion = !cfg.http2 || cfg.mode == "socks";
+        message = ''my.home.usque.http2 requires my.home.usque.mode = "socks"'';
+      }
+      {
+        assertion = cfg.sniAddress == null || cfg.mode == "socks";
+        message = ''my.home.usque.sniAddress requires my.home.usque.mode = "socks"'';
+      }
+    ];
+
     home.packages = [
       pkgs.usque
     ];
@@ -66,7 +129,7 @@ in
         Type = "simple";
         Environment = [ "GOMEMLIMIT=512MiB" ];
         ExecStartPre = "${initScript}";
-        ExecStart = "${pkgs.usque}/bin/usque ${cfg.mode} -c ${configFile} -b ${cfg.bindAddress} -p ${toString cfg.port}${endpointArg}";
+        ExecStart = "${pkgs.usque}/bin/usque ${cfg.mode} -c ${configFile} -b ${cfg.bindAddress} -p ${toString cfg.port} -P ${toString cfg.connectPort} ${extraArgs}";
         Restart = "on-failure";
         RestartSec = "5s";
       };

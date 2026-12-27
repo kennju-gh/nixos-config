@@ -139,10 +139,11 @@
       # Service
       my.home.usque = {
         enable = true;
-        mode = "l4-socks";
+        mode = "socks";
         bindAddress = "127.17.0.3";
         port = 1444;
-        endpoint = null;
+        http2 = true;
+        insecure = true;
       };
 
       # Shell
