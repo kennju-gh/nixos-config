@@ -75,13 +75,13 @@ let
       fi
 
       DEST="''${MOUNT_POINT}/''${DEST_SUBDIR}"
-      HISTORY_DIR="''${DEST}/_history/$(date +%d-%m-%Y_%H-%M-%S)"
+      HISTORY_DIR="''${DEST}/IDBEHOLD/$(date +%d-%m-%Y)"
       mkdir -p "$DEST"
 
       echo "Backing up IDDQD (Obsidian) and IDKFA (KeePass) to ''${DEST}..."
       rsync -rltis --checksum --delete \
         --backup --backup-dir="$HISTORY_DIR" \
-        --exclude='/_history' \
+        --exclude='/IDBEHOLD' \
         --exclude='.git' \
         --exclude='.gitignore' \
         --exclude='.trash' \
