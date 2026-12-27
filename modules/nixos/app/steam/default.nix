@@ -23,6 +23,14 @@ in
 
     programs.gamemode.enable = true;
 
+    systemd.tmpfiles.rules = [
+      "d /.steam 0770 ${username} users - -"
+      "h /.steam - - - - +C"
+      "d /home/${username}/.local 0755 ${username} users - -"
+      "d /home/${username}/.local/share 0755 ${username} users - -"
+      "d /home/${username}/.local/share/Steam 0770 ${username} users - -"
+    ];
+
     fileSystems."/home/${username}/.local/share/Steam" = {
       device = "/.steam";
       fsType = "none";
@@ -33,13 +41,5 @@ in
         "x-systemd.requires-mounts-for=/home/${username}/.local/share"
       ];
     };
-
-    systemd.tmpfiles.rules = [
-      "d /.steam 0770 ${username} users - -"
-      "h /.steam - - - - +C"
-      "d /home/${username}/.local 0755 ${username} users - -"
-      "d /home/${username}/.local/share 0755 ${username} users - -"
-      "d /home/${username}/.local/share/Steam 0770 ${username} users - -"
-    ];
   };
 }
