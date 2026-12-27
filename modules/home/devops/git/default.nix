@@ -53,12 +53,6 @@ in
           email = "44094151-kennju-gl@users.noreply.gitlab.com"
     '';
 
-    systemd.user.tmpfiles.rules = [
-      "d ${config.home.homeDirectory}/Dev 0755 - - -"
-      "d ${config.home.homeDirectory}/Dev/GitHub 0755 - - -"
-      "d ${config.home.homeDirectory}/Dev/GitLab 0755 - - -"
-    ];
-
     programs.delta = {
       enable = true;
       options = {
@@ -71,6 +65,12 @@ in
       pkgs.pre-commit
       pkgs.difftastic
       pkgs.git-filter-repo
+    ];
+
+    systemd.user.tmpfiles.rules = [
+      "d ${config.home.homeDirectory}/Dev 0755 - - -"
+      "d ${config.home.homeDirectory}/Dev/GitHub 0755 - - -"
+      "d ${config.home.homeDirectory}/Dev/GitLab 0755 - - -"
     ];
   };
 }
