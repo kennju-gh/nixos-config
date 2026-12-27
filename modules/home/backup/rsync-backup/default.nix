@@ -21,8 +21,8 @@ let
 
       LABEL=${lib.escapeShellArg cfg.diskLabel}
       DEST_SUBDIR=${lib.escapeShellArg cfg.destSubdir}
-      SRC_OBSIDIAN="${config.home.homeDirectory}/Documents/IDDQD"
-      SRC_KEEPASS="${config.home.homeDirectory}/Documents/IDKFA"
+      SRC_OBSIDIAN="${config.home.homeDirectory}/Document/IDDQD"
+      SRC_KEEPASS="${config.home.homeDirectory}/Document/IDKFA"
 
       for src in "$SRC_OBSIDIAN" "$SRC_KEEPASS"; do
         if [ ! -d "$src" ] || [ -z "$(ls -A "$src")" ]; then

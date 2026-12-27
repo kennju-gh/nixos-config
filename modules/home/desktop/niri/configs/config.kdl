@@ -63,7 +63,7 @@ layout {
     struts { }
 }
 
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Picture/Screenshot/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 animations {
     window-open {

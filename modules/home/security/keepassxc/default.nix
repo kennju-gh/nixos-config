@@ -17,8 +17,8 @@ in
     };
 
     systemd.user.tmpfiles.rules = [
-      "d ${config.home.homeDirectory}/Documents 0755 - - -"
-      "d ${config.home.homeDirectory}/Documents/IDKFA 0700 - - -"
+      "d ${config.home.homeDirectory}/Document 0755 - - -"
+      "d ${config.home.homeDirectory}/Document/IDKFA 0700 - - -"
     ];
   };
 }

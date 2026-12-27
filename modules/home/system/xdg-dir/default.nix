@@ -8,7 +8,7 @@ let
 in
 {
   options.my.home.xdg-dir = {
-    enable = lib.mkEnableOption "xdg.userDirs";
+    enable = lib.mkEnableOption "xdg-dir";
   };
 
   config = lib.mkIf cfg.enable {
@@ -16,14 +16,14 @@ in
       enable = true;
       createDirectories = true;
 
-      documents = "$HOME/Documents";
-      download = "$HOME/Downloads";
-      music = "$HOME/Music";
-      pictures = "$HOME/Pictures";
-      videos = "$HOME/Videos";
       desktop = "$HOME/Desktop";
+      documents = "$HOME/Document";
+      download = "$HOME/Download";
+      music = "$HOME/Music";
+      pictures = "$HOME/Picture";
       publicShare = "$HOME/Public";
-      templates = "$HOME/Templates";
+      templates = "$HOME/Template";
+      videos = "$HOME/Video";
     };
   };
 }

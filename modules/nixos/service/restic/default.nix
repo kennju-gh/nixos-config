@@ -40,7 +40,7 @@ in
     systemd.services.restic-backups-obsidian = {
       unitConfig = {
         ConditionPathIsMountPoint = "/mnt/DATA";
-        ConditionPathExists = "/home/${username}/Documents/IDDQD";
+        ConditionPathExists = "/home/${username}/Document/IDDQD";
       };
       after = [ "create-restic-dir.service" ];
       wants = [ "create-restic-dir.service" ];
@@ -49,7 +49,7 @@ in
     systemd.services.restic-backups-keepass = {
       unitConfig = {
         ConditionPathIsMountPoint = "/mnt/DATA";
-        ConditionPathExists = "/home/${username}/Documents/IDKFA";
+        ConditionPathExists = "/home/${username}/Document/IDKFA";
       };
       after = [ "create-restic-dir.service" ];
       wants = [ "create-restic-dir.service" ];
@@ -62,13 +62,13 @@ in
         passwordFile = "/home/${username}/.config/restic/password";
 
         paths = [
-          "/home/${username}/Documents/IDDQD"
+          "/home/${username}/Document/IDDQD"
         ];
 
         exclude = [
-          "/home/${username}/Documents/IDDQD/.git"
-          "/home/${username}/Documents/IDDQD/.gitignore"
-          "/home/${username}/Documents/IDDQD/.trash"
+          "/home/${username}/Document/IDDQD/.git"
+          "/home/${username}/Document/IDDQD/.gitignore"
+          "/home/${username}/Document/IDDQD/.trash"
         ];
 
         checkOpts = [ "--read-data-subset=20%" ];
@@ -86,7 +86,7 @@ in
         passwordFile = "/home/${username}/.config/restic/password";
 
         paths = [
-          "/home/${username}/Documents/IDKFA"
+          "/home/${username}/Document/IDKFA"
         ];
 
         checkOpts = [ "--read-data" ];

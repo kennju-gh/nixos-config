@@ -18,8 +18,8 @@ in
     ];
 
     systemd.user.tmpfiles.rules = [
-      "d ${config.home.homeDirectory}/Documents 0755 - - -"
-      "d ${config.home.homeDirectory}/Documents/IDDQD 0755 - - -"
+      "d ${config.home.homeDirectory}/Document 0755 - - -"
+      "d ${config.home.homeDirectory}/Document/IDDQD 0755 - - -"
     ];
   };
 }
