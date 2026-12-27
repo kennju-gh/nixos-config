@@ -24,17 +24,6 @@ in
       pkgs.podman-compose
     ];
 
-    fileSystems."/home/${username}/.local/share/containers/storage" = {
-      device = "/.podman";
-      fsType = "none";
-      options = [
-        "bind"
-        "noatime"
-        "x-systemd.requires-mounts-for=/.podman"
-        "x-systemd.requires-mounts-for=/home/${username}/.local/share/containers"
-      ];
-    };
-
     systemd.tmpfiles.rules = [
       "d /var/lib/containers/storage 0700 root root - -"
       "h /var/lib/containers/storage - - - - +C"
@@ -45,6 +34,17 @@ in
       "d /home/${username}/.local/share/containers 0700 ${username} users - -"
       "d /home/${username}/.local/share/containers/storage 0700 ${username} users - -"
     ];
+
+    fileSystems."/home/${username}/.local/share/containers/storage" = {
+      device = "/.podman";
+      fsType = "none";
+      options = [
+        "bind"
+        "noatime"
+        "x-systemd.requires-mounts-for=/.podman"
+        "x-systemd.requires-mounts-for=/home/${username}/.local/share/containers"
+      ];
+    };
 
     systemd.services.podman = {
       unitConfig.RequiresMountsFor = [ "/var/lib/containers/storage" ];
