@@ -15,9 +15,15 @@ switch host=host_detected:
 
 # Update flake inputs and build for next boot
 update host=host_detected:
+    #!/usr/bin/env bash
+    set -euo pipefail
     nix flake update
+    if git diff --quiet --exit-code flake.lock; then
+        echo "No flake updates available."
+        exit 0
+    fi
     git add flake.lock
-    git commit -m "chore(flake.lock): flake.lock update $(date +%Y-%m-%d)"
+    git commit -m "chore(flake.lock): flake.lock update $(date +%d-%m-%Y)"
     just boot {{host}}
     git push
 
