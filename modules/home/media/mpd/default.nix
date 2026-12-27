@@ -28,14 +28,14 @@ in
       '';
     };
 
-    systemd.user.tmpfiles.rules = [
-      "d ${config.home.homeDirectory}/Music 0755 - - -"
-      "d ${config.home.homeDirectory}/Music/Playlist 0755 - - -"
-    ];
-
     services.mpdris2-rs = {
       enable = true;
       notifications.enable = false;
     };
+
+    systemd.user.tmpfiles.rules = [
+      "d ${config.home.homeDirectory}/Music 0755 - - -"
+      "d ${config.home.homeDirectory}/Music/Playlist 0755 - - -"
+    ];
   };
 }
