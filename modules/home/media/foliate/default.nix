@@ -43,5 +43,9 @@ in
         fullscreened = false;
       };
     };
+
+    systemd.user.tmpfiles.rules = [
+      "d ${config.home.homeDirectory}/Book 0755 - - -"
+    ];
   };
 }
