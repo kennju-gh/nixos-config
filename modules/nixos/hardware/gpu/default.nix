@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -38,27 +37,15 @@ in
     boot.initrd.kernelModules =
       lib.optional (cfg.vendor == "amd") "amdgpu" ++ lib.optional (cfg.vendor == "intel") "i915";
 
-    hardware.graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
-
-    hardware.enableRedistributableFirmware = true;
-
-    hardware.amdgpu.overdrive.enable = cfg.overdrive;
-
-    environment.systemPackages = lib.mkIf cfg.overdrive [
-      pkgs.lact
-    ];
-
-    systemd = lib.mkIf cfg.overdrive {
-      packages = [
-        pkgs.lact
-      ];
-
-      services.lactd = {
-        wantedBy = [ "multi-user.target" ];
+    hardware = {
+      graphics = {
+        enable = true;
+        enable32Bit = true;
       };
+      enableRedistributableFirmware = true;
+      amdgpu.overdrive.enable = cfg.overdrive;
     };
+
+    services.lact.enable = cfg.overdrive;
   };
 }
