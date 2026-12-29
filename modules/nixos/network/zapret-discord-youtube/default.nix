@@ -44,16 +44,6 @@ in
         "twitch.tv"
         "ttvnw.net"
         "jtvnw.net"
-
-        # Steam
-        "steampowered.com"
-        "steamcommunity.com"
-        "steamstatic.com"
-        "steamcontent.com"
-        "steam-chat.com"
-        "steamgames.com"
-        "steamusercontent.com"
-        "steamdeck.com"
       ];
     };
   };
