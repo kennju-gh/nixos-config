@@ -1,4 +1,5 @@
 {
+  osConfig,
   config,
   lib,
   ...
@@ -17,22 +18,60 @@ in
     output = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
+      description = "Target monitor output for Waybar";
     };
 
     hwmon = {
       cpu = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
+        description = "Path to CPU temperature sensor in sysfs";
       };
 
       gpu = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
+        description = "Path to GPU temperature sensor in sysfs";
       };
     };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = osConfig.my.system.niri.enable;
+        message = "my.home.waybar requires my.system.niri.enable = true";
+      }
+      {
+        assertion = osConfig.my.system.pipewire.enable;
+        message = "my.home.waybar requires my.system.pipewire.enable = true";
+      }
+      {
+        assertion = config.my.home.fuzzel.enable;
+        message = "my.home.waybar requires my.home.fuzzel.enable = true";
+      }
+      {
+        assertion = config.my.home.wlogout.enable;
+        message = "my.home.waybar requires my.home.wlogout.enable = true";
+      }
+      {
+        assertion = config.my.home.kitty.enable;
+        message = "my.home.waybar requires my.home.kitty.enable = true";
+      }
+      {
+        assertion = cfg.output == null || cfg.output != "";
+        message = "my.home.waybar.output must not be empty when set";
+      }
+      {
+        assertion = !hasCpuTemp || config.my.home.btop.enable;
+        message = "my.home.waybar.hwmon.cpu requires my.home.btop.enable = true";
+      }
+      {
+        assertion = !hasGpuTemp || config.my.home.nvtop.enable;
+        message = "my.home.waybar.hwmon.gpu requires my.home.nvtop.enable = true";
+      }
+    ];
+
     xdg.configFile."waybar/scripts/toggle-audio.sh" = {
       source = ./scripts/toggle-audio.sh;
       executable = true;
@@ -211,6 +250,8 @@ in
             "format" = "{temperatureC}°C";
             "interval" = 2;
             "on-click" = "kitty -e nvtop";
+          }
+          // lib.optionalAttrs osConfig.my.system.gpu.overdrive {
             "on-click-right" = "lact";
           };
         };
