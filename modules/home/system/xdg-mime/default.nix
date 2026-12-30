@@ -1,6 +1,6 @@
 {
-  config,
   osConfig,
+  config,
   lib,
   ...
 }:
