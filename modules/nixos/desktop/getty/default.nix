@@ -25,11 +25,22 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = config.my.system.uwsm.enable;
+        message = "my.system.getty requires my.system.uwsm.enable = true";
+      }
+      {
+        assertion = cfg.session != "";
+        message = "my.system.getty.session must not be empty";
+      }
+    ];
+
     services.getty.autologinUser = lib.mkIf cfg.autologin username;
 
     environment.loginShellInit = ''
       if uwsm check may-start; then
-        exec uwsm start ${cfg.session}
+        exec uwsm start ${lib.escapeShellArg cfg.session}
       fi
     '';
   };

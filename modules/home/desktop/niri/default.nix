@@ -1,4 +1,5 @@
 {
+  osConfig,
   config,
   lib,
   ...
@@ -27,10 +28,18 @@ in
         ]
       );
       default = null;
+      description = "Host-specific Niri configuration profile";
     };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = osConfig.my.system.niri.enable;
+        message = "my.home.niri requires my.system.niri.enable = true";
+      }
+    ];
+
     xdg.configFile."niri/config.kdl".source = ./configs/config.kdl;
 
     xdg.configFile."niri/host.kdl" = lib.mkIf (hostConfig != null) {

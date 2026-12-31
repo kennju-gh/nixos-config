@@ -12,12 +12,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.uwsm = {
-      enable = true;
-      waylandCompositors.niri = {
-        binPath = "/run/current-system/sw/bin/niri-session";
-        prettyName = "Niri";
-      };
-    };
+    assertions = [
+      {
+        assertion = config.programs.uwsm.waylandCompositors != { };
+        message = "my.system.uwsm requires at least one Wayland compositor registered in programs.uwsm.waylandCompositors";
+      }
+    ];
+
+    programs.uwsm.enable = true;
   };
 }
