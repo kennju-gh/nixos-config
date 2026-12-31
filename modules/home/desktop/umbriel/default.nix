@@ -177,6 +177,12 @@ let
         };
         default_maximize = true;
       }
+      {
+        match = {
+          app_id = "^steam_app_.*";
+        };
+        vrr = "on";
+      }
     ];
 
     keybinds = {

@@ -1,5 +1,5 @@
-# Модуль
 {
+  osConfig,
   config,
   lib,
   pkgs,
@@ -7,6 +7,10 @@
 }:
 let
   cfg = config.my.home.hypridle;
+  isNiri = osConfig.my.system.niri.enable;
+  isUmbriel = osConfig.my.system.umbriel.enable;
+  monitorOffCmd = if isNiri then "niri msg action power-off-monitors" else "umbriel msg dpms-off";
+  monitorOnCmd = if isNiri then "niri msg action power-on-monitors" else "umbriel msg dpms-on";
 in
 {
   options.my.home.hypridle = {
@@ -40,6 +44,17 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = isNiri || isUmbriel;
+        message = "my.home.hypridle requires either my.system.niri.enable or my.system.umbriel.enable";
+      }
+      {
+        assertion = !cfg.lockScreen || config.my.home.hyprlock.enable;
+        message = "my.home.hypridle with lockScreen = true requires my.home.hyprlock.enable = true";
+      }
+    ];
+
     services.hypridle = {
       enable = true;
 
@@ -47,7 +62,7 @@ in
         general = {
           lock_cmd = lib.mkIf cfg.lockScreen "pidof hyprlock || ${pkgs.hyprlock}/bin/hyprlock";
           before_sleep_cmd = lib.mkIf cfg.lockScreen "loginctl lock-session";
-          after_sleep_cmd = "niri msg action power-on-monitors";
+          after_sleep_cmd = monitorOnCmd;
           ignore_dbus_inhibit = false;
           inhibit_sleep = 3;
         };
@@ -59,8 +74,8 @@ in
           })
           {
             timeout = cfg.timeouts.monitorOff;
-            on-timeout = "niri msg action power-off-monitors";
-            on-resume = "niri msg action power-on-monitors";
+            on-timeout = monitorOffCmd;
+            on-resume = monitorOnCmd;
           }
           {
             timeout = cfg.timeouts.suspend;

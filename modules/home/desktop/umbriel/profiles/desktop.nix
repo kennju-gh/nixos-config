@@ -7,7 +7,6 @@
         0
         0
       ];
-      vrr = "fullscreen";
       focus_at_startup = true;
     };
     "DP-2" = {
