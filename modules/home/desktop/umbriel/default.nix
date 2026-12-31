@@ -181,7 +181,7 @@ let
         match = {
           app_id = "^steam_app_.*";
         };
-        vrr = "on";
+        vrr = "always";
       }
     ];
 
