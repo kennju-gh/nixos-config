@@ -12,8 +12,8 @@ in
 
     vendor = lib.mkOption {
       type = lib.types.enum [
-        "intel"
         "amd"
+        "intel"
       ];
       example = "amd";
       description = "GPU vendor for early KMS initrd modules";
@@ -47,5 +47,15 @@ in
     };
 
     services.lact.enable = cfg.overdrive;
+
+    environment.sessionVariables = {
+      LIBVA_DRIVERS_PATH = "/run/opengl-driver/lib/dri";
+    }
+    // lib.optionalAttrs (cfg.vendor == "amd") {
+      LIBVA_DRIVER_NAME = "radeonsi";
+    }
+    // lib.optionalAttrs (cfg.vendor == "intel") {
+      LIBVA_DRIVER_NAME = "iHD";
+    };
   };
 }
