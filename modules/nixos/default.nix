@@ -27,6 +27,7 @@
     ./desktop/jovian
     ./desktop/niri
     ./desktop/stylix
+    ./desktop/umbriel
     ./desktop/uwsm
 
     # Hardware

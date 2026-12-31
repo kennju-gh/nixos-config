@@ -28,6 +28,7 @@
     ./desktop/qt
     ./desktop/swaybg
     ./desktop/tomat
+    ./desktop/umbriel
     ./desktop/waybar
     ./desktop/wl-clip-persist
     ./desktop/wlogout

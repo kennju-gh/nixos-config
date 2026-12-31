@@ -2,10 +2,13 @@
   osConfig,
   config,
   lib,
+  pkgs,
   ...
 }:
 let
   cfg = config.my.home.waybar;
+  isNiri = osConfig.my.system.niri.enable;
+  isUmbriel = osConfig.my.system.umbriel.enable;
   hasTomat = config.my.home.tomat.enable;
   hasCalcurse = config.my.home.calcurse.enable;
   hasCpuTemp = cfg.hwmon.cpu != null;
@@ -39,8 +42,8 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = osConfig.my.system.niri.enable;
-        message = "my.home.waybar requires my.system.niri.enable = true";
+        assertion = isNiri || isUmbriel;
+        message = "my.home.waybar requires either my.system.niri.enable or my.system.umbriel.enable";
       }
       {
         assertion = osConfig.my.system.pipewire.enable;
@@ -87,6 +90,18 @@ in
       executable = true;
     };
 
+    xdg.configFile."waybar/scripts/umbriel-workspace.sh" = lib.mkIf isUmbriel {
+      source = ./scripts/umbriel-workspace.sh;
+      executable = true;
+    };
+
+    xdg.configFile."waybar/scripts/umbriel-language.sh" = lib.mkIf isUmbriel {
+      source = ./scripts/umbriel-language.sh;
+      executable = true;
+    };
+
+    home.packages = lib.optional isUmbriel pkgs.jq;
+
     programs.waybar = {
       enable = true;
       systemd.enable = true;
@@ -98,16 +113,18 @@ in
           height = 34;
           spacing = 2;
 
-          modules-left = [
+          modules-left = lib.flatten [
             "custom/power"
-            "niri/workspaces"
+            (lib.optional isNiri "niri/workspaces")
+            (lib.optional isUmbriel "custom/workspaces")
             "mpris"
           ];
           modules-center = [ "clock" ];
           modules-right = lib.flatten [
             "tray"
             (lib.optional hasTomat "custom/tomat")
-            "niri/language"
+            (lib.optional isNiri "niri/language")
+            (lib.optional isUmbriel "custom/language")
             (lib.optional hasCpuTemp "temperature#cpu")
             (lib.optional hasGpuTemp "temperature#gpu")
             "wireplumber#source"
@@ -121,15 +138,6 @@ in
             tooltip = false;
             "on-click" = "fuzzel";
             "on-click-right" = "wlogout";
-          };
-
-          "niri/workspaces" = {
-            disable-scroll = true;
-            all-outputs = true;
-            format = "●";
-            format-icons = {
-              active = "●";
-            };
           };
 
           "mpris" = {
@@ -171,15 +179,8 @@ in
 
           "tray" = {
             "icon-size" = 14;
-            spacing = 8;
+            spacing = 12;
             cursor = true;
-          };
-
-          "niri/language" = {
-            format = "{}";
-            format-en = "🇺🇸";
-            format-ru = "🇷🇺";
-            tooltip = false;
           };
 
           "wireplumber#source" = {
@@ -219,6 +220,36 @@ in
             on-click = "${config.home.homeDirectory}/.config/waybar/scripts/toggle-inhibit.sh";
             return-type = "json";
             tooltip-format = "Inhibitor";
+          };
+        }
+        // lib.optionalAttrs isNiri {
+          "niri/workspaces" = {
+            disable-scroll = true;
+            all-outputs = true;
+            format = "●";
+            format-icons = {
+              active = "●";
+            };
+          };
+
+          "niri/language" = {
+            format = "{}";
+            format-en = "🇺🇸";
+            format-ru = "🇷🇺";
+            tooltip = false;
+          };
+        }
+        // lib.optionalAttrs isUmbriel {
+          "custom/workspaces" = {
+            exec = "${config.home.homeDirectory}/.config/waybar/scripts/umbriel-workspace.sh '${config.lib.stylix.colors.withHashtag.base0E}' '${config.lib.stylix.colors.withHashtag.base03}'";
+            return-type = "json";
+            tooltip = false;
+          };
+
+          "custom/language" = {
+            exec = "${config.home.homeDirectory}/.config/waybar/scripts/umbriel-language.sh";
+            tooltip = false;
+            "on-click" = "umbriel msg keyboard-layout-next";
           };
         }
         // lib.optionalAttrs (cfg.output != null) {
@@ -302,6 +333,11 @@ in
           color: @base09;
         }
 
+        #custom-workspaces {
+          padding: 0 2px;
+          margin-right: 6px;
+        }
+
         #mpris {
           margin-left: 2px;
           color: @base0A;
@@ -312,7 +348,12 @@ in
         }
 
         #tray {
-          margin-right: 5px;
+          margin-right: 8px;
+        }
+
+        #custom-language {
+          margin-left: 10px;
+          margin-right: 6px;
         }
 
         #temperature.cpu,

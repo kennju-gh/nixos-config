@@ -1,6 +1,7 @@
 {
   username,
   pkgs,
+  lib,
   ...
 }:
 {
@@ -307,6 +308,24 @@
         "video"
       ];
       stateVersion = "26.05"; # set to current release at initial install
+    };
+
+    # == Specialisations
+    specialisation.umbriel.configuration = {
+      system.nixos.tags = [ "umbriel" ];
+
+      my.system.niri.enable = lib.mkForce false;
+      my.system.umbriel.enable = true;
+      my.system.getty.session = lib.mkForce "umbriel.desktop";
+
+      home-manager.users.${username} = {
+        my.home.niri.enable = lib.mkForce false;
+        my.home.xwayland-satellite.enable = lib.mkForce false;
+        my.home.umbriel = {
+          enable = true;
+          profile = "desktop";
+        };
+      };
     };
   };
 }
