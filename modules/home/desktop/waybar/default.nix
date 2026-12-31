@@ -348,7 +348,7 @@ in
         }
 
         #tray {
-          margin-right: 10px;
+          margin-right: 12px;
         }
 
         #custom-language {
