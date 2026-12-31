@@ -127,14 +127,14 @@ let
       windows_in = {
         enabled = true;
         style = "popin";
-        duration_ms = 200;
+        duration_ms = 100;
         curve = "easeoutexpo";
       };
 
       windows_out = {
         enabled = true;
         style = "popin";
-        duration_ms = 200;
+        duration_ms = 100;
         curve = "easeoutquad";
       };
 
