@@ -23,6 +23,8 @@ in
       package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
     };
 
+    services.gnome.gnome-keyring.enable = true;
+
     programs.uwsm.waylandCompositors.umbriel = lib.mkIf config.my.system.uwsm.enable {
       binPath = "/run/current-system/sw/bin/start-umbriel";
       prettyName = "Umbriel";

@@ -22,6 +22,10 @@ let
       mod_key = "Super";
       show_cheatsheet = false;
       focus_on_activate = false;
+      honor_restored_maximize = true;
+      autostart = [
+        "gpg-connect-agent updatestartuptty /bye"
+      ];
     };
 
     hot_corners.top_left.enabled = false;
@@ -152,7 +156,6 @@ let
           is_dialog = false;
         };
         default_floating = false;
-        default_scrolling_extent = 0.5;
         default_maximize = true;
       }
       {
