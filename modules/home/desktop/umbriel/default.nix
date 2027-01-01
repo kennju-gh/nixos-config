@@ -23,9 +23,6 @@ let
       show_cheatsheet = false;
       focus_on_activate = false;
       honor_restored_maximize = true;
-      autostart = [
-        "gpg-connect-agent updatestartuptty /bye"
-      ];
     };
 
     hot_corners.top_left.enabled = false;
