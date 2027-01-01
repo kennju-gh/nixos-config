@@ -179,7 +179,7 @@ in
 
           "tray" = {
             "icon-size" = 14;
-            spacing = 14;
+            spacing = 12;
             cursor = true;
           };
 
@@ -348,7 +348,7 @@ in
         }
 
         #tray {
-          margin-right: 11px;
+          margin-right: 10px;
         }
 
         #custom-language {
