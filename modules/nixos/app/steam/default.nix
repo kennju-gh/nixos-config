@@ -20,6 +20,9 @@ in
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = false;
         extraCompatPackages = [ pkgs.proton-ge-bin ];
+        extraPackages = lib.optionals (!config.my.system.jovian.enable) [
+          pkgs.gamescope
+        ];
       };
 
       gamemode = {
