@@ -168,7 +168,6 @@
         pdf = true;
         wine = false; # disabled
       };
-      my.home.xwayland-satellite.enable = true;
     };
 
     # == System modules (NixOS)

@@ -169,7 +169,6 @@
         pdf = true;
         wine = true;
       };
-      my.home.xwayland-satellite.enable = true;
     };
 
     # == System modules (NixOS)
@@ -320,7 +319,6 @@
 
       home-manager.users.${username} = {
         my.home.niri.enable = lib.mkForce false;
-        my.home.xwayland-satellite.enable = lib.mkForce false;
         my.home.umbriel = {
           enable = true;
           profile = "desktop";

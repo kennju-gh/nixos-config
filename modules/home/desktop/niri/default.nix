@@ -2,6 +2,7 @@
   osConfig,
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -38,6 +39,10 @@ in
         assertion = osConfig.my.system.niri.enable;
         message = "my.home.niri requires my.system.niri.enable = true";
       }
+    ];
+
+    home.packages = [
+      pkgs.xwayland-satellite
     ];
 
     xdg.configFile."niri/config.kdl".source = ./configs/config.kdl;

@@ -107,6 +107,5 @@
     # System
     ./system/xdg-dir
     ./system/xdg-mime
-    ./system/xwayland-satellite
   ];
 }
