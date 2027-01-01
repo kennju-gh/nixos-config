@@ -61,7 +61,7 @@ let
       backdrop = "${colors.base00}ff";
       text_primary = "${colors.base05}ff";
       text_muted = "${colors.base03}ff";
-      error = "${colors.base08}ff";
+      error = "${colors.base0F}ff";
       warning = "${colors.base0A}ff";
       insert_hint = "${colors.base0E}66";
       shadow = "${colors.base00}80";
@@ -82,7 +82,7 @@ let
         background = "${colors.base01}ff";
         tab_gap = "${colors.base00}ff";
         text = "${colors.base04}ff";
-        urgent = "${colors.base08}ff";
+        urgent = "${colors.base0F}ff";
         urgent_text = "${colors.base00}ff";
       };
     };

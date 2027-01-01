@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.adwaita-icon-theme;
-        dark = "Adwaita";
-        light = "Adwaita";
+        package = pkgs.kdePackages.breeze-icons;
+        dark = "breeze-dark";
+        light = "breeze";
       };
 
       cursor = {

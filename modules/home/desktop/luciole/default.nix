@@ -13,12 +13,12 @@ let
   luciolePkg = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   palette = {
-    primary = colors.base0D;
+    primary = colors.base0E;
     on_primary = colors.base00;
     primary_container = colors.base02;
     on_primary_container = colors.base05;
 
-    secondary = colors.base0E;
+    secondary = colors.base0A;
     on_secondary = colors.base00;
     secondary_container = colors.base02;
     on_secondary_container = colors.base05;
@@ -28,10 +28,10 @@ let
     tertiary_container = colors.base02;
     on_tertiary_container = colors.base05;
 
-    error = colors.base08;
+    error = colors.base0F;
     on_error = colors.base00;
     error_container = colors.base01;
-    on_error_container = colors.base08;
+    on_error_container = colors.base0F;
 
     surface = colors.base00;
     surface_container_low = colors.base01;
