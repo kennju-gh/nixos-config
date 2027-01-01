@@ -30,12 +30,6 @@ in
         ports = [ "127.17.0.2:1443:1443" ];
         autoStart = true;
         log-driver = "none";
-        extraOptions = [
-          "--log-opt"
-          "max-size=5m"
-          "--log-opt"
-          "max-file=2"
-        ];
         environmentFiles = [
           config.sops.templates."tg-ws-proxy.env".path
         ];
