@@ -45,13 +45,35 @@
     }
     {
       match = {
+        app_id = "^org\\.kde\\.kid3-qt$";
+        title = "^Open$";
+      };
+      default_floating = true;
+      default_floating_size = {
+        width = 0.40;
+        height = 0.50;
+      };
+    }
+    {
+      match = {
+        app_id = "^python3$";
+        title = "^Open Carla Project File$";
+      };
+      default_floating = true;
+      default_floating_size = {
+        width = 0.40;
+        height = 0.50;
+      };
+    }
+    {
+      match = {
         app_id = "^code$";
       };
       default_maximize = true;
     }
     {
       match = {
-        app_id = "^md.obsidian.Obsidian$";
+        app_id = "^md\\.obsidian\\.Obsidian$";
       };
       default_maximize = true;
     }

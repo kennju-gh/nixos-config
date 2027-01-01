@@ -149,6 +149,28 @@ let
     window_rule = [
       {
         match = {
+          app_id = "^xdg-desktop-portal-gtk$";
+        };
+        default_floating = true;
+        default_maximize = false;
+        default_floating_size = {
+          width = 0.40;
+          height = 0.50;
+        };
+      }
+      {
+        match = {
+          app_id = "^dev\\.noctalia\\.UmbrielSharePicker$";
+        };
+        default_floating = true;
+        default_maximize = false;
+        default_floating_size = {
+          width = 0.35;
+          height = 0.50;
+        };
+      }
+      {
+        match = {
           app_id = "^firefox$";
           is_dialog = false;
         };
