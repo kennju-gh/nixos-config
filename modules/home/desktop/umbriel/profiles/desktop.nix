@@ -27,13 +27,13 @@
   window_rule = [
     {
       match = {
-        app_id = "qalculate-gtk";
+        app_id = "^qalculate-gtk$";
       };
       default_floating = true;
     }
     {
       match = {
-        app_id = "floating-calcurse";
+        app_id = "^floating-calcurse$";
       };
       default_floating = true;
       default_floating_size = {
