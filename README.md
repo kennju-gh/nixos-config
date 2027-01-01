@@ -1,6 +1,6 @@
 # NixOS Configuration
 
-A personal, highly modular, and declarative NixOS configuration using **Flakes**, **Home Manager**, and **Stylix**. This setup is designed for a seamless Wayland desktop experience (powered by **Niri**) with a focus on DevOps workflows, gaming, and audio production.
+A personal, highly modular, and declarative NixOS configuration using **Flakes**, **Home Manager**, and **Stylix**. This setup is designed for a seamless Wayland desktop experience (powered by **Umbriel**, with **Niri** available as a fallback) with a focus on DevOps workflows, gaming, and audio production.
 
 ## Screenshots
 
@@ -8,7 +8,7 @@ A personal, highly modular, and declarative NixOS configuration using **Flakes**
 *Desktop + Waybar*
 
 ![Terminal](./screenshots/terminal.png)
-*Niri + Kitty*
+*Umbriel + Kitty*
 
 ![Wlogout](./screenshots/wlogout.png)
 *Wlogout*
@@ -18,7 +18,7 @@ A personal, highly modular, and declarative NixOS configuration using **Flakes**
 The configuration manages three machine profiles via the `lib/mkHost.nix` factory:
 
 *   **`desktop`**: The primary desktop workstation.
-    *   *Features*: Full work and gaming setup, audio production (Carla, Reaper, Yabridge), and heavy DevOps tooling.
+    *   *Features*: Full work and gaming setup, audio production (Carla, Reaper, Yabridge), and heavy DevOps tooling. Runs **Umbriel** as the main compositor (currently configured via a boot `specialisation`, with **Niri** kept as a fallback session).
 *   **`laptop`** *(Planned)*: A lightweight laptop setup.
     *   *Features*: Core essentials, excluding heavy desktop-specific modules.
 *   **`console`** *(Planned)*: A dedicated living room console build.
@@ -29,7 +29,7 @@ The configuration manages three machine profiles via the `lib/mkHost.nix` factor
 The repository follows a strict separation of concerns between system-level (NixOS) and user-level (Home Manager) configurations, where every module is controlled via `my.system.*` or `my.home.*` options.
 
 ### Core Structure
-*   `flake.nix`: The entry point. Defines inputs (`nixpkgs` on `unstable`, `nixpkgs-stable` fallback, `disko`, `home-manager`, `stylix`, `sops-nix`, `jovian`, `zapret-discord-youtube`), outputs, and `nixfmt` formatter.
+*   `flake.nix`: The entry point. Defines inputs (`nixpkgs` on `unstable`, `nixpkgs-stable` fallback, `disko`, `home-manager`, `stylix`, `sops-nix`, `umbriel`, `jovian`, `zapret-discord-youtube`), outputs, and `nixfmt` formatter.
 *   `lib/mkHost.nix`: A custom factory function to generate host configurations, passing down `inputs`, `username`, `disks`, and `hostName` via `specialArgs`.
 *   `hosts/`: Host-specific configurations (`desktop`, `laptop`, `console`, and shared `common/` mounts).
 *   `modules/disko/`: Declarative Btrfs subvolume layout (`btrfs-layout.nix`).
@@ -40,7 +40,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 ### NixOS Modules (`modules/nixos/`)
 *   **`app/`**: System-wide applications (`docker`, `nautilus`, `podman`, `steam`, `virt-manager`, `wine`).
 *   **`core/`**: Base system configuration (`boot`, `kernel`, `locale`, `nix`, `oomd`, `package`, `swap`, `zsh`).
-*   **`desktop/`**: Desktop environment and compositor setup (`codec`, `environment`, `fonts`, `getty`, `jovian`, `niri`, `stylix`, `uwsm`).
+*   **`desktop/`**: Desktop environment and compositor setup (`codec`, `environment`, `fonts`, `getty`, `jovian`, `niri`, `stylix`, `umbriel`, `uwsm`).
 *   **`hardware/`**: Hardware-specific tweaks (`bluetooth`, `cpu`, `gpu`, `logind`, `pipewire`, `pipewire-jack`, `power`, `wireplumber-disable-hdmi-dp`).
 *   **`network/`**: Networking, firewall, and DPI circumvention (`fail2ban`, `network`, `openssh`, `tailscale`, `zapret`, `zapret-discord-youtube`, `zapret2`).
 *   **`security/`**: System security and secret management (`hyprlock`, `sops`).
@@ -51,7 +51,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`backup/`**: Backup and sync utilities (`rsync`, `rsync-backup`).
 *   **`browser/`**: Web browsers (`firefox`).
 *   **`cli/`**: Command-line tools (`btop`, `calcurse`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
-*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
+*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `umbriel`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
 *   **`device/`**: Device-specific tools (`ios`).
 *   **`devops/`**: DevOps and development tooling (`ansible`, `gh`, `git`, `glab`, `go`, `json-yaml`, `just`, `kubernetes`, `lazydocker`, `lazygit`, `lint`, `mosh`, `python`, `rust`, `terraform`, `trivy`, `vscode`).
 *   **`document/`**: Document viewers and editors (`libreoffice-qt`, `obsidian`, `qalculate-gtk`, `zathura`).
@@ -62,7 +62,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`security/`**: User-level security (`gpg`, `keepassxc`).
 *   **`service/`**: User-level background services (`usque`).
 *   **`shell/`**: Shell environment (`direnv`, `fzf`, `kitty`, `starship`, `tmux`, `zoxide`, `zsh`).
-*   **`system/`**: XDG directories, mime-types, and XWayland (`xdg-dir`, `xdg-mime`, `xwayland-satellite`).
+*   **`system/`**: XDG directories and mime-types (`xdg-dir`, `xdg-mime`).
 
 ## Just
 
