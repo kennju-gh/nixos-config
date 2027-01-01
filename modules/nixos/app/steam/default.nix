@@ -20,19 +20,10 @@ in
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = false;
         extraCompatPackages = [ pkgs.proton-ge-bin ];
-        extraPackages = lib.optionals (!config.my.system.jovian.enable) [
-          pkgs.gamescope
-        ];
       };
 
-      gamemode = {
-        enable = true;
-      };
-
-      gamescope = lib.mkIf (!config.my.system.jovian.enable) {
-        enable = true;
-        capSysNice = true;
-      };
+      gamemode.enable = true;
+      gamescope.enable = lib.mkIf (!config.my.system.jovian.enable) true;
     };
 
     systemd.tmpfiles.rules = [
