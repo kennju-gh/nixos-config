@@ -14,14 +14,23 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = false;
-      extraCompatPackages = [ pkgs.proton-ge-bin ];
-    };
+    programs = {
+      steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = false;
+        extraCompatPackages = [ pkgs.proton-ge-bin ];
+      };
 
-    programs.gamemode.enable = true;
+      gamemode = {
+        enable = true;
+      };
+
+      gamescope = lib.mkIf (!config.my.system.jovian.enable) {
+        enable = true;
+        capSysNice = true;
+      };
+    };
 
     systemd.tmpfiles.rules = [
       "d /.steam 0770 ${username} users - -"

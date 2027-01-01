@@ -179,7 +179,10 @@ let
       }
       {
         match = {
-          app_id = "^steam_app_.*";
+          app_id = [
+            "^steam_app_.*"
+            "^gamescope$"
+          ];
         };
         vrr = "always";
       }
