@@ -47,9 +47,9 @@ in
 
       icons = {
         enable = true;
-        package = pkgs.kdePackages.breeze-icons;
-        dark = "breeze-dark";
-        light = "breeze";
+        package = pkgs.colloid-icon-theme;
+        dark = "Colloid-Dark";
+        light = "Colloid-Light";
       };
 
       cursor = {
