@@ -19,6 +19,8 @@
     };
   };
 
+  general.xwayland_primary_output = "HDMI-A-1";
+
   input.mouse = {
     accel_profile = "flat";
     sensitivity = -0.3;
