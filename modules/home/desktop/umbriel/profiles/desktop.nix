@@ -30,16 +30,16 @@
         app_id = "qalculate-gtk";
       };
       default_floating = true;
-      default_floating_size = {
-        width = 0.55;
-        height = 0.60;
-      };
     }
     {
       match = {
         app_id = "floating-calcurse";
       };
       default_floating = true;
+      default_floating_size = {
+        width = 0.55;
+        height = 0.60;
+      };
     }
     {
       match = {
