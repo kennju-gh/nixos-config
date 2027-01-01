@@ -160,6 +160,17 @@ let
       }
       {
         match = {
+          app_id = "^dev\\.noctalia\\.luciole-chooser$";
+        };
+        default_floating = true;
+        default_maximize = false;
+        default_floating_size = {
+          width = 0.40;
+          height = 0.50;
+        };
+      }
+      {
+        match = {
           app_id = "^dev\\.noctalia\\.UmbrielSharePicker$";
         };
         default_floating = true;
@@ -242,6 +253,10 @@ let
       };
       "Mod+D" = {
         action = "spawn fuzzel";
+        repeat = false;
+      };
+      "Mod+E" = {
+        action = "spawn luciole";
         repeat = false;
       };
       "Mod+Alt+L" = {

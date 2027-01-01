@@ -22,8 +22,8 @@
     ./desktop/gtk
     ./desktop/hypridle
     ./desktop/hyprlock
+    ./desktop/luciole
     ./desktop/mako
-    ./desktop/nautilus-dconf
     ./desktop/niri
     ./desktop/qt
     ./desktop/swaybg

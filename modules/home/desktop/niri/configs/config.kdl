@@ -116,6 +116,7 @@ binds {
 
     Mod+T hotkey-overlay-title="Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Launcher: fuzzel" { spawn "fuzzel"; }
+    Mod+E hotkey-overlay-title="File Manager: fuzzel" { spawn "luciole"; }
     Mod+Alt+L hotkey-overlay-title="Lock: hyprlock" { spawn "hyprlock"; }
     Mod+Shift+P hotkey-overlay-title="Logout menu: wlogout" { spawn "wlogout"; }
 

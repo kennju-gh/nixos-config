@@ -51,8 +51,8 @@
         };
       };
       my.home.hyprlock.enable = true;
+      my.home.luciole.enable = true;
       my.home.mako.enable = true;
-      my.home.nautilus-dconf.enable = true;
       my.home.niri = {
         enable = false; # disabled
         profile = "desktop";
@@ -180,7 +180,7 @@
 
     # App
     my.system.docker.enable = true;
-    my.system.nautilus.enable = true;
+    my.system.luciole.enable = true;
     my.system.podman.enable = true;
     my.system.steam.enable = true;
     my.system.virt-manager.enable = true;

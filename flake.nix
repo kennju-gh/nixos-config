@@ -29,13 +29,17 @@
       url = "github:noctalia-dev/umbriel/cachix";
     };
 
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs";
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
     };
 
     zapret-discord-youtube = {
       url = "github:kartavkun/zapret-discord-youtube";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    jovian = {
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

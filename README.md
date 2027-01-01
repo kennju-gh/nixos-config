@@ -29,7 +29,7 @@ The configuration manages three machine profiles via the `lib/mkHost.nix` factor
 The repository follows a strict separation of concerns between system-level (NixOS) and user-level (Home Manager) configurations, where every module is controlled via `my.system.*` or `my.home.*` options.
 
 ### Core Structure
-*   `flake.nix`: The entry point. Defines inputs (`nixpkgs` on `unstable`, `nixpkgs-stable` fallback, `disko`, `home-manager`, `stylix`, `sops-nix`, `umbriel`, `jovian`, `zapret-discord-youtube`), outputs, and `nixfmt` formatter.
+*   `flake.nix`: The entry point. Defines inputs (`nixpkgs` on `unstable`, `nixpkgs-stable` fallback, `disko`, `home-manager`, `stylix`, `sops-nix`, `umbriel`, `luciole`, `zapret-discord-youtube`, `jovian`), outputs, and `nixfmt` formatter.
 *   `lib/mkHost.nix`: A custom factory function to generate host configurations, passing down `inputs`, `username`, `disks`, and `hostName` via `specialArgs`.
 *   `hosts/`: Host-specific configurations (`desktop`, `laptop`, `console`, and shared `common/` mounts).
 *   `modules/disko/`: Declarative Btrfs subvolume layout (`btrfs-layout.nix`).
@@ -38,7 +38,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   `secrets/`: Encrypted secrets (`secrets.yaml`) managed by `sops-nix`.
 
 ### NixOS Modules (`modules/nixos/`)
-*   **`app/`**: System-wide applications (`docker`, `nautilus`, `podman`, `steam`, `virt-manager`, `wine`).
+*   **`app/`**: System-wide applications (`docker`, `luciole`, `podman`, `steam`, `virt-manager`, `wine`).
 *   **`core/`**: Base system configuration (`boot`, `kernel`, `locale`, `nix`, `oomd`, `package`, `swap`, `zsh`).
 *   **`desktop/`**: Desktop environment and compositor setup (`codec`, `environment`, `fonts`, `getty`, `jovian`, `niri`, `stylix`, `umbriel`, `uwsm`).
 *   **`hardware/`**: Hardware-specific tweaks (`bluetooth`, `cpu`, `gpu`, `logind`, `pipewire`, `pipewire-jack`, `power`, `wireplumber-disable-hdmi-dp`).
@@ -51,7 +51,7 @@ The repository follows a strict separation of concerns between system-level (Nix
 *   **`backup/`**: Backup and sync utilities (`rsync`, `rsync-backup`).
 *   **`browser/`**: Web browsers (`firefox`).
 *   **`cli/`**: Command-line tools (`btop`, `calcurse`, `diskwatch`, `fastfetch`, `neovim`, `nvtop`, `yazi`).
-*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `mako`, `nautilus-dconf`, `niri`, `qt`, `swaybg`, `tomat`, `umbriel`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
+*   **`desktop/`**: User-level desktop apps and configs (`fuzzel`, `gtk`, `hypridle`, `hyprlock`, `luciole`, `mako`, `niri`, `qt`, `swaybg`, `tomat`, `umbriel`, `waybar`, `wl-clip-persist`, `wlogout`, `wlsunset`).
 *   **`device/`**: Device-specific tools (`ios`).
 *   **`devops/`**: DevOps and development tooling (`ansible`, `gh`, `git`, `glab`, `go`, `json-yaml`, `just`, `kubernetes`, `lazydocker`, `lazygit`, `lint`, `mosh`, `python`, `rust`, `terraform`, `trivy`, `vscode`).
 *   **`document/`**: Document viewers and editors (`libreoffice-qt`, `obsidian`, `qalculate-gtk`, `zathura`).

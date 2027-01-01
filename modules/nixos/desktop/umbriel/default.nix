@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.my.system.umbriel;
+  umbrielPackage = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   imports = [
@@ -20,7 +21,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.umbriel = {
       enable = true;
-      package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      package = umbrielPackage;
     };
 
     services.gnome.gnome-keyring.enable = true;

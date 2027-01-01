@@ -13,7 +13,7 @@ in
     book = lib.mkEnableOption "foliate";
     browser = lib.mkEnableOption "firefox-bin";
     dev = lib.mkEnableOption "neovim";
-    file-manager = lib.mkEnableOption "nautilus and file-roller";
+    file-manager = lib.mkEnableOption "luciole";
     media = lib.mkEnableOption "mpv and imv-dir";
     office = lib.mkEnableOption "libreoffice-qt";
     pdf = lib.mkEnableOption "zathura";
@@ -35,8 +35,8 @@ in
         message = "my.home.xdg-mime.dev requires my.home.neovim.enable = true";
       }
       {
-        assertion = !cfg.file-manager || osConfig.my.system.nautilus.enable;
-        message = "my.home.xdg-mime.file-manager requires my.system.nautilus.enable = true";
+        assertion = !cfg.file-manager || osConfig.my.system.luciole.enable;
+        message = "my.home.xdg-mime.file-manager requires my.system.luciole.enable = true";
       }
       {
         assertion = !cfg.media || (config.my.home.imv.enable && config.my.home.mpv.enable);
@@ -106,11 +106,11 @@ in
 
         # File Manager
         (lib.mkIf cfg.file-manager {
-          "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
-          "application/zip" = [ "org.gnome.FileRoller.desktop" ];
-          "application/x-tar" = [ "org.gnome.FileRoller.desktop" ];
-          "application/x-7z-compressed" = [ "org.gnome.FileRoller.desktop" ];
-          "application/x-rar" = [ "org.gnome.FileRoller.desktop" ];
+          "inode/directory" = [ "dev.noctalia.luciole.desktop" ];
+          "application/zip" = [ "dev.noctalia.luciole.desktop" ];
+          "application/x-tar" = [ "dev.noctalia.luciole.desktop" ];
+          "application/x-7z-compressed" = [ "dev.noctalia.luciole.desktop" ];
+          "application/x-rar" = [ "dev.noctalia.luciole.desktop" ];
         })
 
         # Media

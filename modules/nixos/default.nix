@@ -3,7 +3,7 @@
   imports = [
     # App
     ./app/docker
-    ./app/nautilus
+    ./app/luciole
     ./app/podman
     ./app/steam
     ./app/virt-manager

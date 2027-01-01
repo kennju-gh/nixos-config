@@ -13,25 +13,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    environment.pathsToLink = [ "share/thumbnailers" ];
-
-    # File manager support
-    services.gvfs.enable = true;
-    services.tumbler.enable = true;
-    services.usbmuxd.enable = true;
-    services.udisks2 = {
-      enable = true;
-      mountOnMedia = true;
-    };
-    xdg.terminal-exec = {
-      enable = true;
-      settings = {
-        default = [
-          "kitty.desktop"
-        ];
-      };
-    };
-
     # Monitor support
     hardware.i2c.enable = true;
 
@@ -56,8 +37,6 @@ in
       # Session variables
       GTK_A11Y = "none";
       NO_AT_BRIDGE = "1";
-      GIO_USE_VFS = "gvfs";
-      GVFS_DISABLE_FUSE = "0";
 
       # Wayland variables
       NIXOS_OZONE_WL = "1";
