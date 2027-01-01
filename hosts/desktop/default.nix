@@ -54,12 +54,16 @@
       my.home.mako.enable = true;
       my.home.nautilus-dconf.enable = true;
       my.home.niri = {
-        enable = true;
+        enable = false; # disabled
         profile = "desktop";
       };
       my.home.qt.enable = true;
       my.home.swaybg.enable = true;
       my.home.tomat.enable = true;
+      my.home.umbriel = {
+        enable = true;
+        profile = "desktop";
+      };
       my.home.waybar = {
         enable = true;
         output = "HDMI-A-1";
@@ -223,11 +227,12 @@
     my.system.getty = {
       enable = true;
       autologin = true;
-      session = "niri.desktop";
+      session = "umbriel.desktop";
     };
     my.system.jovian.enable = false; # disabled
-    my.system.niri.enable = true;
+    my.system.niri.enable = false; # disabled
     my.system.stylix.enable = true;
+    my.system.umbriel.enable = true;
     my.system.uwsm.enable = true;
 
     # Hardware
@@ -310,17 +315,17 @@
     };
 
     # == Specialisations
-    specialisation.umbriel.configuration = {
-      system.nixos.tags = [ "umbriel" ];
+    specialisation.niri.configuration = {
+      system.nixos.tags = [ "niri" ];
 
-      my.system.niri.enable = lib.mkForce false;
-      my.system.umbriel.enable = true;
-      my.system.getty.session = lib.mkForce "umbriel.desktop";
+      my.system.umbriel.enable = lib.mkForce false; # disabled
+      my.system.niri.enable = lib.mkForce true;
+      my.system.getty.session = lib.mkForce "niri.desktop";
 
       home-manager.users.${username} = {
-        my.home.niri.enable = lib.mkForce false;
-        my.home.umbriel = {
-          enable = true;
+        my.home.umbriel.enable = lib.mkForce false; # disabled
+        my.home.niri = {
+          enable = lib.mkForce true;
           profile = "desktop";
         };
       };
