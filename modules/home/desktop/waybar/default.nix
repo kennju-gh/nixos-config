@@ -358,12 +358,12 @@ in
 
         #temperature.cpu,
         #temperature#cpu {
-          color: @base0B;
+          color: @base0C;
         }
 
         #temperature.gpu,
         #temperature#gpu {
-          color: @base0D;
+          color: @base0F;
         }
 
         #custom-vpn {
