@@ -149,6 +149,7 @@ let
       overview = {
         enabled = true;
         duration_ms = 100;
+        curve = "easeoutexpo";
       };
 
       layers = {
