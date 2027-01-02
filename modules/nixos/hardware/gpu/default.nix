@@ -43,6 +43,7 @@ in
         enable32Bit = true;
       };
       enableRedistributableFirmware = true;
+      i2c.enable = true;
       amdgpu.overdrive.enable = cfg.overdrive;
     };
 

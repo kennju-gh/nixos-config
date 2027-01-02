@@ -46,5 +46,7 @@ in
         "rd.systemd.show_status=auto"
       ];
     };
+
+    services.fwupd.enable = true;
   };
 }

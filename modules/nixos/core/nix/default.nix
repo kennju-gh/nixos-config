@@ -42,7 +42,6 @@ in
         cores = 0;
 
         auto-optimise-store = true;
-
         sandbox = true;
         builders-use-substitutes = true;
         fsync-metadata = false;
@@ -105,6 +104,14 @@ in
       nh-clean.timerConfig.RandomizedDelaySec = "1800";
     };
 
+    services = {
+      journald.settings.Journal = {
+        SystemMaxUse = "1G";
+        MaxRetentionSec = "14day";
+      };
+      fstrim.enable = true;
+    };
+
     programs.nix-ld.enable = true;
 
     programs.appimage = {
@@ -118,7 +125,6 @@ in
 
     documentation.man.cache.enable = false;
     nixpkgs.config.allowUnfree = true;
-
     system.stateVersion = cfg.stateVersion;
   };
 }
