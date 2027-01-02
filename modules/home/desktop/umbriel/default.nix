@@ -97,6 +97,7 @@ let
       ];
       scrolling = {
         default_extent_fraction = 0.5;
+        title_bar_pan = true;
       };
     };
 
