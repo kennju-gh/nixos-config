@@ -144,6 +144,17 @@ let
         enabled = true;
         curve = "spring:1,600";
       };
+
+      overview = {
+        enabled = true;
+        duration_ms = 100;
+      };
+
+      layers = {
+        enabled = true;
+        duration_ms = 100;
+        curve = "easeoutexpo";
+      };
     };
 
     window_rule = [
